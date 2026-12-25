@@ -347,6 +347,198 @@ export const SPRITES = {
     '..........',
     '..........',
   ],
+
+  // 柴犬／小狗（12x12）
+  dog: [
+    '..kk....kk..',
+    '.kook..kook.',
+    '.koooooook..',
+    '.kowwwwoook.',
+    '.kowkwwkwok.',
+    '.kwwkwwkwwk.',
+    '..kwwkkwwk..',
+    '..kwwrrwwk..',
+    '.koooooook..',
+    '..kowwwook..',
+    '..ko.oo.ok..',
+    '..kk.kk.kk..',
+  ],
+
+  // 考卷（12x12）
+  exam: [
+    '.kkkkkkkkkk.',
+    'kwwwwwwwwwwk',
+    'kwrrwrrwggwk',
+    'kwwrwrwwwwwk',
+    'kwrrwrrwggwk',
+    'kwwwwwwwwwwk',
+    'kwggggggggwk',
+    'kwwwwwwwwwwk',
+    'kwggggggrrwk',
+    'kwwwwwwwrrwk',
+    'kwwwwwwwwwwk',
+    '.kkkkkkkkkk.',
+  ],
+
+  // 手機（12x12）
+  phone: [
+    '..kkkkkkkk..',
+    '..kddddddk..',
+    '..kdbbbbdk..',
+    '..kdbccbdk..',
+    '..kdbbbbdk..',
+    '..kdbllbdk..',
+    '..kdbbbbdk..',
+    '..kdbbbbdk..',
+    '..kddddddk..',
+    '..kddwwddk..',
+    '..kddddddk..',
+    '..kkkkkkkk..',
+  ],
+
+  // 冰美式／咖啡杯（12x12）
+  coffee: [
+    '...w...w....',
+    '....w...w...',
+    '...w...w....',
+    '.kkkkkkkk...',
+    '.khhhhhhkkk.',
+    '.kwwwwwwk.k.',
+    '.kwwwwwwk.k.',
+    '.kwwwwwwkkk.',
+    '.kttttttk...',
+    '..kwwwwk....',
+    '.kkkkkkkk...',
+    '..kkkkkk....',
+  ],
+
+  // 外星人（12x12）
+  alien: [
+    '...kkkkkk...',
+    '..kllllllk..',
+    '.kllllllllk.',
+    '.klkkllkklk.',
+    '.klkkllkklk.',
+    '.kllllllllk.',
+    '..kllkkllk..',
+    '...kkkkkk...',
+    '..kkllllkk..',
+    '.kl.kllk.lk.',
+    '....kl.k....',
+    '...kk..kk...',
+  ],
+
+  // 小暴龍（12x12）
+  dino: [
+    '.....kkkkk..',
+    '....klllllkk',
+    '....klkllllk',
+    '....kllllllk',
+    '....kllkkkk.',
+    '....kllllk..',
+    '.k..kllllk..',
+    'kllklllllk..',
+    '.kllllllkk..',
+    '..kllkllk...',
+    '..kl..kl....',
+    '..kk..kk....',
+  ],
+
+  // 蛋糕／火鍋（12x12）
+  cake: [
+    '.....rr.....',
+    '....krrk....',
+    '....kyyk....',
+    '..kkkkkkkk..',
+    '.kwwwwwwwwk.',
+    '.kwrrwwrrwk.',
+    '.kkkkkkkkkk.',
+    '.khhhhhhhhk.',
+    '.kyyyyyyyyk.',
+    '.khhhhhhhhk.',
+    'kkkkkkkkkkkk',
+    '.kkkkkkkkkk.',
+  ],
+
+  // 炸彈／躲避球（12x12）
+  bomb: [
+    '......koyk..',
+    '.....ko.k...',
+    '....kkkkk...',
+    '...kdddddk..',
+    '..kddggdddk.',
+    '.kddgwwgdddk',
+    '.kdddddddddk',
+    '.kdddddddddk',
+    '.kddrrrrdddk',
+    '..kdddddddk.',
+    '...kdddddk..',
+    '....kkkkk...',
+  ],
+
+  // 課本／筆記本（12x12）
+  book: [
+    '..kkkkkkkk..',
+    '.kbbbbbbbbk.',
+    '.kbwwwwwwbk.',
+    '.kbmbbbmbwk.',
+    '.kbbbbbbbbk.',
+    '.kbyyyyyybk.',
+    '.kbbbbbbbbk.',
+    '.kbmbbbmbwk.',
+    '.kbbbbbbbbk.',
+    '.kwwwwwwwwk.',
+    '.kggwwggwwk.',
+    '..kkkkkkkk..',
+  ],
+
+  // 衛生紙／馬桶（12x12）
+  toilet: [
+    '..kkkkkk....',
+    '..kwwwwk....',
+    '..kwbbwk....',
+    '..kwwwwk....',
+    '..kkkkkkkk..',
+    '.kwwwwwwwwk.',
+    '.kwggggggwk.',
+    '..kwwwwwwk..',
+    '...kwwwwk...',
+    '...kwwwwk...',
+    '..kwwwwwwk..',
+    '..kkkkkkkk..',
+  ],
+
+  // Wi-Fi 路由器（12x12）
+  wifi: [
+    '..kkkkkkkk..',
+    '.k........k.',
+    'k..kkkkkk..k',
+    '..k......k..',
+    '...kttttk...',
+    '....kkkk....',
+    '.....tt.....',
+    '..kkkkkkkk..',
+    '.kddddddddk.',
+    '.kdgllggrdk.',
+    '.kkkkkkkkkk.',
+    '..k......k..',
+  ],
+
+  // 披薩（12x12）
+  pizza: [
+    '.....kk.....',
+    '....khhk....',
+    '...khoyhk...',
+    '..kyyryyyk..',
+    '..kyyyyryk..',
+    '.kyryyyyyyk.',
+    '.kyyyyyyryk.',
+    'kyyyyryyyyyk',
+    'kyyryyyyyyyk',
+    'khhhhhhhhhhk',
+    '.kkkkkkkkkk.',
+    '............',
+  ],
 };
 
 /**

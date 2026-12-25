@@ -79,8 +79,9 @@ export function renderShareCard(canvas, { state, titleInfo, totalLevels }) {
     ctx.fillText(s.label, bx + 10, by + 22);
 
     ctx.fillStyle = s.color;
-    ctx.font = '20px "Press Start 2P", monospace';
-    ctx.fillText(s.value, bx + 10, by + 50);
+    const fontSize = s.value.length >= 7 ? 13 : s.value.length >= 5 ? 15 : s.value.length >= 4 ? 17 : 20;
+    ctx.font = `${fontSize}px "Press Start 2P", monospace`;
+    ctx.fillText(s.value, bx + 10, by + 48);
   });
 
   // 四維道德條

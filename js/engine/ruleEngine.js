@@ -42,8 +42,8 @@ export function resolveLevel(rawLevel, flags = []) {
     timeLimit: activeVariant.timeLimit !== undefined ? activeVariant.timeLimit : rawLevel.timeLimit,
     isBlindBox: activeVariant.isBlindBox !== undefined ? activeVariant.isBlindBox : rawLevel.isBlindBox,
     causalNote: activeVariant.causalNote || '因果回響已觸發：你先前留下的選擇改寫了這條軌道。',
-    pull: activeVariant.pull ? { ...rawLevel.pull, ...activeVariant.pull } : rawLevel.pull,
-    stay: activeVariant.stay ? { ...rawLevel.stay, ...activeVariant.stay } : rawLevel.stay,
+    pull: activeVariant.pull ? { ...rawLevel.pull, outcomeRoll: null, setFlags: [], flagNote: '', ...activeVariant.pull } : rawLevel.pull,
+    stay: activeVariant.stay ? { ...rawLevel.stay, outcomeRoll: null, setFlags: [], flagNote: '', ...activeVariant.stay } : rawLevel.stay,
     isCausalHit: true,
   };
 }
@@ -89,7 +89,7 @@ export function resolveChoice(state, level, choiceKey, { timedOut = false } = {}
   let verdict = option.verdict || (choiceKey === 'pull' ? '你拉下了控制桿' : '你選擇維持不動');
   let commentary = option.commentary || '';
   let traitDelta = mergeTraits(option.traits);
-  let effect = deaths === 0 ? 'confetti' : 'explosion';
+  let effect = option.effect || (deaths === 0 ? 'confetti' : 'explosion');
   let addedFlags = Array.isArray(option.setFlags) ? [...option.setFlags] : [];
   let rollResult = null;
 
@@ -231,7 +231,7 @@ export function evaluateTitle(state, titlesData = []) {
     id: 'default',
     kicker: 'END REPORT // SURVIVOR',
     name: '兼職電車長',
-    subtitle: '你順利開完了 20 道軌道，哲學系教授決定給你一顆微妙的印章。',
+    subtitle: '你順利開完了 100 道軌道，哲學系教授決定給你一顆微妙的印章。',
     accent: '#f5c542',
     icon: 'trolley',
   };

@@ -83,7 +83,7 @@ export function renderEndScreen({ state, titleInfo, totalLevels }) {
       top.className = 'timeline-item-top';
 
       const left = document.createElement('strong');
-      const lvStr = String(item.levelId).padStart(2, '0');
+      const lvStr = String(item.levelId).padStart(Math.max(2, String(totalLevels).length), '0');
       left.textContent = `LV${lvStr}｜${item.title}`;
 
       const badge = document.createElement('span');

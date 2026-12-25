@@ -11,8 +11,9 @@ export function updateHud({ state, totalLevels, level, displayIndex = null }) {
   const timerWrap = document.getElementById('hud-timer-wrap');
 
   const rawIdx = displayIndex !== null ? displayIndex : state.currentIndex;
-  const displayNum = String(Math.min(rawIdx + 1, totalLevels)).padStart(2, '0');
-  const totalStr = String(totalLevels).padStart(2, '0');
+  const padW = Math.max(2, String(totalLevels).length);
+  const displayNum = String(Math.min(rawIdx + 1, totalLevels)).padStart(padW, '0');
+  const totalStr = String(totalLevels).padStart(padW, '0');
   if (lvEl) lvEl.textContent = `LV ${displayNum} / ${totalStr}`;
   if (sacEl) sacEl.textContent = `犧牲 ${state.totalDeaths}`;
   if (flagEl) flagEl.textContent = `因果 ${state.causalHits}`;

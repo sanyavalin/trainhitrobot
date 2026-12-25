@@ -94,7 +94,7 @@ function refreshTitleScreen() {
   if (soundToggle) soundToggle.checked = settings.sound;
   audio.setEnabled(settings.sound);
 
-  const canContinue = hasSavedProgress();
+  const canContinue = hasSavedProgress(levels.length);
   if (continueBtn) continueBtn.hidden = !canContinue;
   if (resetBtn) resetBtn.hidden = !canContinue;
 

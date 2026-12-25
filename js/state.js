@@ -111,14 +111,14 @@ export function createNewRunState(totalLevels, settings = loadSettings()) {
   };
 }
 
-export function hasSavedProgress() {
+export function hasSavedProgress(totalLevels = 100) {
   const data = safeRead(SAVE_KEY, null);
   return Boolean(
     data &&
     !data.finished &&
     Array.isArray(data.history) &&
     data.history.length > 0 &&
-    data.currentIndex < (data.totalLevels || 20)
+    data.currentIndex < (data.totalLevels || totalLevels)
   );
 }
 
