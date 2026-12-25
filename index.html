@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電車難題：荒謬軌跡 | 8-BIT 道德壓力測試</title>
+  <meta
+    name="description"
+    content="復古像素風單人連續抉擇電車難題遊戲：荒謬黑色幽默、因果連鎖、盲盒機率、失速倒數與道德稱號圖卡。"
+  />
+
+  <!-- 像素英數與日漢備援字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+</head>
+<body>
+  <!-- 輕量 CRT 掃描線裝飾層（不攔截點擊） -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- 啟動錯誤提示（例如直接雙擊 index.html 以 file:// 開啟時） -->
+    <div id="boot-error" class="pixel-panel boot-error" hidden>
+      <h2>⚠ 無法載入關卡資料</h2>
+      <p>
+        原生 ES Modules 與 JSON 讀取需要透過 HTTP 伺服器執行，請勿直接雙擊開啟檔案。
+        本機測試可用 VS Code Live Server，或在專案根目錄執行：
+      </p>
+      <pre class="code-box">python3 -m http.server 8000</pre>
+      <p id="boot-error-detail" class="text-muted"></p>
+    </div>
+
+    <!-- ==================== 畫面一：標題頁 ==================== -->
+    <section id="screen-title" class="screen is-active" aria-label="遊戲標題頁">
+      <div class="pixel-panel title-card">
+        <div class="title-kicker">RAILWAY ETHICS TERMINAL // V1.0</div>
+        <h1 class="game-logo">
+          電車難題<span class="logo-accent">：荒謬軌跡</span>
+        </h1>
+        <p class="game-subtitle">ABSURD TROLLEY — 8-BIT EDITION</p>
+
+        <div class="canvas-frame canvas-frame--preview">
+          <canvas
+            id="title-canvas"
+            width="320"
+            height="120"
+            aria-label="像素電車待機動畫"
+          ></canvas>
+        </div>
+
+        <p class="title-desc">
+          煞車又失靈了，哲學系教授也又雙叒沒來上班。<br />
+          面對 <strong>20 道越來越離譜的軌道抉擇</strong>，你負責拉桿、扛鍋，以及順便檢驗自己的人性殘值。
+        </p>
+
+        <ul class="feature-tags" aria-label="遊戲特色">
+          <li class="pixel-badge badge--yellow">荒謬黑色幽默</li>
+          <li class="pixel-badge badge--teal">因果連鎖</li>
+          <li class="pixel-badge badge--purple">盲盒機率</li>
+          <li class="pixel-badge badge--red">失速限時</li>
+          <li class="pixel-badge badge--blue">像素稱號卡</li>
+        </ul>
+
+        <div class="title-options">
+          <label class="toggle-chip" for="start-notimer-toggle">
+            <input id="start-notimer-toggle" type="checkbox" />
+            <span>閱讀無倒數模式（慢慢笑不罰站）</span>
+          </label>
+          <label class="toggle-chip" for="start-sound-toggle">
+            <input id="start-sound-toggle" type="checkbox" checked />
+            <span>開啟 8-bit 音效</span>
+          </label>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="pixel-btn btn-primary" type="button">
+            ▶ 開始執勤
+          </button>
+          <button
+            id="btn-continue"
+            class="pixel-btn btn-secondary"
+            type="button"
+            hidden
+          >
+            繼續上次進度
+          </button>
+          <button
+            id="btn-reset-save"
+            class="pixel-btn btn-ghost btn-sm"
+            type="button"
+            hidden
+          >
+            清除紀錄
+          </button>
+        </div>
+
+        <p id="title-history" class="title-history text-muted" hidden></p>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面二：遊戲主區 ==================== -->
+    <section id="screen-game" class="screen" aria-label="遊戲進行畫面">
+      <!-- 頂部 HUD 狀態列 -->
+      <header id="hud" class="pixel-panel hud">
+        <div class="hud-group hud-stats">
+          <span id="hud-level" class="hud-chip chip--level">LV 01 / 20</span>
+          <span id="hud-sacrifices" class="hud-chip chip--danger">犧牲 0</span>
+          <span id="hud-flags" class="hud-chip chip--causal">因果 0</span>
+        </div>
+
+        <div id="hud-timer-wrap" class="hud-timer-wrap" hidden>
+          <div id="hud-timer-label" class="hud-timer-label">失速倒數 10.0s</div>
+          <div class="hud-timer-track" role="progressbar" aria-label="倒數計時">
+            <div id="hud-timer-fill" class="hud-timer-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-controls">
+          <button
+            id="btn-toggle-notimer"
+            class="pixel-btn btn-chip"
+            type="button"
+            aria-pressed="false"
+            title="切換失速題是否倒數"
+          >
+            限時: ON
+          </button>
+          <button
+            id="btn-toggle-sound"
+            class="pixel-btn btn-chip"
+            type="button"
+            aria-pressed="true"
+            title="切換 8-bit 音效"
+          >
+            音效: ON
+          </button>
+          <button
+            id="btn-home-hud"
+            class="pixel-btn btn-chip"
+            type="button"
+            title="返回標題頁"
+          >
+            首頁
+          </button>
+        </div>
+      </header>
+
+      <!-- 像素軌道舞台 -->
+      <main id="game-stage" class="game-stage">
+        <div class="canvas-frame canvas-frame--stage">
+          <canvas
+            id="scene-canvas"
+            width="320"
+            height="160"
+            aria-label="電車難題像素動畫場景"
+          ></canvas>
+          <div id="scene-badges" class="scene-badges" aria-live="polite"></div>
+        </div>
+
+        <!-- 題目敘述卡片 -->
+        <article id="scenario-card" class="pixel-panel scenario-card">
+          <div class="scenario-meta">
+            <span id="scenario-tag" class="pixel-badge badge--yellow">經典開場</span>
+            <span id="scenario-causal-note" class="causal-note" hidden></span>
+          </div>
+          <h2 id="scenario-title" class="scenario-title">載入題目中…</h2>
+          <p id="scenario-desc" class="scenario-desc"></p>
+        </article>
+
+        <!-- 二選一控制區 -->
+        <div id="choice-area" class="choice-area">
+          <button
+            id="btn-pull"
+            class="pixel-btn choice-btn choice-btn--pull"
+            type="button"
+          >
+            <span class="choice-key">[A / ←] 拉下控制桿（上方軌道）</span>
+            <span id="pull-title" class="choice-title">拉桿改道</span>
+            <span id="pull-sub" class="choice-sub"></span>
+          </button>
+
+          <button
+            id="btn-dont-pull"
+            class="pixel-btn choice-btn choice-btn--stay"
+            type="button"
+          >
+            <span class="choice-key">[D / →] 維持不動（下方軌道）</span>
+            <span id="stay-title" class="choice-title">袖手旁觀</span>
+            <span id="stay-sub" class="choice-sub"></span>
+          </button>
+        </div>
+        <p id="choice-hint" class="choice-hint text-muted">
+          支援鍵盤操作：A / ← 拉桿，D / → 不拉，揭曉後按 Space / Enter 前往下一題
+        </p>
+
+        <!-- 選後揭曉面板 -->
+        <section
+          id="outcome-panel"
+          class="pixel-panel outcome-panel"
+          aria-live="polite"
+          hidden
+        >
+          <div class="outcome-header">
+            <h3 id="outcome-verdict" class="outcome-verdict"></h3>
+            <span id="outcome-casualty" class="pixel-badge badge--red"></span>
+          </div>
+
+          <div id="outcome-roll" class="info-strip strip--purple" hidden></div>
+          <div id="outcome-causal" class="info-strip strip--teal" hidden></div>
+
+          <!-- 模擬全球投票比例對照條 -->
+          <div id="outcome-poll" class="poll-box">
+            <div class="poll-labels">
+              <span id="poll-label-pull">拉桿 0%</span>
+              <span id="poll-label-stay">不拉 0%</span>
+            </div>
+            <div class="poll-bar" role="img" aria-label="模擬玩家投票比例">
+              <div id="poll-bar-pull" class="poll-fill poll-fill--pull"></div>
+              <div id="poll-bar-stay" class="poll-fill poll-fill--stay"></div>
+            </div>
+            <p id="poll-note" class="poll-note text-muted"></p>
+          </div>
+
+          <p id="outcome-commentary" class="outcome-commentary"></p>
+
+          <div id="outcome-traits" class="trait-chips" aria-label="本題道德傾向變化"></div>
+
+          <div class="outcome-footer">
+            <button id="btn-next" class="pixel-btn btn-primary" type="button">
+              下一關 [SPACE] ▶
+            </button>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <!-- ==================== 畫面三：結算與分享頁 ==================== -->
+    <section id="screen-end" class="screen" aria-label="執勤結算報告">
+      <div class="pixel-panel end-header">
+        <div id="end-rank-kicker" class="title-kicker">END REPORT // FINAL VERDICT</div>
+        <h2 id="end-title" class="end-title">稱號計算中…</h2>
+        <p id="end-subtitle" class="end-subtitle"></p>
+      </div>
+
+      <!-- 關鍵統計數字 -->
+      <div id="end-stats" class="end-stats">
+        <div class="pixel-panel stat-box">
+          <span class="stat-label">總犧牲人數</span>
+          <strong id="stat-total-deaths" class="stat-value text-red">0</strong>
+        </div>
+        <div class="pixel-panel stat-box">
+          <span class="stat-label">拉桿次數</span>
+          <strong id="stat-pulled-count" class="stat-value text-yellow">0 / 20</strong>
+        </div>
+        <div class="pixel-panel stat-box">
+          <span class="stat-label">盲盒 / 擲骰</span>
+          <strong id="stat-roll-count" class="stat-value text-purple">0</strong>
+        </div>
+        <div class="pixel-panel stat-box">
+          <span class="stat-label">因果回響</span>
+          <strong id="stat-causal-hits" class="stat-value text-teal">0</strong>
+        </div>
+      </div>
+
+      <!-- 四維道德光譜 -->
+      <div class="pixel-panel end-section">
+        <h3 class="section-heading">四維道德光譜</h3>
+        <div id="end-traits" class="trait-bars"></div>
+      </div>
+
+      <!-- 像素稱號分享圖卡 -->
+      <div class="pixel-panel end-section share-section">
+        <h3 class="section-heading">專屬像素稱號圖卡</h3>
+        <div class="share-canvas-wrap">
+          <canvas
+            id="share-canvas"
+            width="600"
+            height="420"
+            aria-label="結尾像素稱號分享圖卡"
+          ></canvas>
+        </div>
+        <div class="share-actions">
+          <button id="btn-download-card" class="pixel-btn btn-primary" type="button">
+            ⬇ 下載 PNG 圖卡
+          </button>
+          <button id="btn-copy-report" class="pixel-btn btn-secondary" type="button">
+            複製文字戰報
+          </button>
+          <button id="btn-play-again" class="pixel-btn btn-ghost" type="button">
+            再來一局
+          </button>
+        </div>
+      </div>
+
+      <!-- 整局抉擇時間軸 -->
+      <div class="pixel-panel end-section">
+        <h3 class="section-heading">整局抉擇時間軸</h3>
+        <ol id="end-timeline" class="timeline-list"></ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- 全域提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

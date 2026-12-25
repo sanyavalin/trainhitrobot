@@ -1,0 +1,626 @@
+/* =========================================================
+ * layout.css — 版面排版、手機/桌機 RWD 與像素動效
+ * ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* 確保 HTML hidden 屬性一定優先於 display 規則 */
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 畫面切換 */
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+/* 啟動錯誤提示 */
+.boot-error {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.code-box {
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* ==================== 標題頁 ==================== */
+#screen-title.is-active {
+  min-height: calc(100vh - 32px);
+  justify-content: center;
+}
+
+.title-card {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.canvas-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.canvas-frame--preview {
+  max-width: 640px;
+}
+
+.canvas-frame--preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 120;
+}
+
+.title-desc {
+  max-width: 600px;
+  font-size: 16px;
+}
+
+.feature-tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.title-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.title-actions .pixel-btn {
+  padding: 12px 24px;
+  min-height: 48px;
+}
+
+.btn-sm {
+  font-size: 14px;
+  padding: 10px 14px !important;
+}
+
+.title-history {
+  font-size: 14px;
+}
+
+/* ==================== 遊戲主區 HUD ==================== */
+.hud {
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-chip {
+  padding: 5px 10px;
+  line-height: 1.2;
+}
+
+.hud-timer-wrap {
+  flex: 1 1 200px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-timer-label {
+  text-align: center;
+}
+
+.hud-timer-track {
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+}
+
+.hud-timer-fill {
+  height: 100%;
+  width: 100%;
+}
+
+.hud-timer-wrap.is-danger {
+  animation: pulse-danger 0.45s steps(2, end) infinite;
+}
+
+.hud-controls .pixel-btn {
+  min-height: 36px;
+}
+
+/* 舞台區 */
+.game-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.canvas-frame--stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 160;
+}
+
+.scene-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.scene-badges .pixel-badge.is-blink {
+  animation: hazard-blink 0.8s steps(2, end) infinite;
+}
+
+/* 題目卡 */
+.scenario-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scenario-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.scenario-title {
+  font-size: clamp(20px, 3.2vw, 26px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.scenario-desc {
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+/* 二選一按鈕 */
+.choice-area {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.choice-btn {
+  padding: 16px;
+  min-height: 104px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.choice-title {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.choice-sub {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.choice-hint {
+  text-align: center;
+  font-size: 13px;
+}
+
+/* 選後結果卡 */
+.outcome-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: panel-pop 180ms steps(3, end);
+}
+
+.outcome-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.outcome-verdict {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.info-strip {
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.poll-box {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poll-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.poll-bar {
+  display: flex;
+  width: 100%;
+  height: 20px;
+  overflow: hidden;
+}
+
+.poll-fill {
+  height: 100%;
+  transition: width 320ms steps(8, end);
+}
+
+.poll-note {
+  font-size: 13px;
+  text-align: center;
+}
+
+.outcome-commentary {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.trait-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trait-chip {
+  padding: 4px 10px;
+}
+
+.outcome-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.outcome-footer .pixel-btn {
+  padding: 12px 24px;
+  min-height: 48px;
+}
+
+/* ==================== 結算頁 ==================== */
+.end-header {
+  padding: 24px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.end-title {
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 400;
+  color: var(--accent-yellow);
+  text-shadow: 3px 3px 0 var(--border-dark);
+}
+
+.end-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.end-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-box {
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 2.2vw, 18px);
+  font-weight: 400;
+}
+
+.end-section {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trait-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trait-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trait-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.trait-bar-track {
+  width: 100%;
+  height: 16px;
+  overflow: hidden;
+}
+
+.trait-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 360ms steps(9, end);
+}
+
+.share-canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+#share-canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.share-actions .pixel-btn {
+  padding: 12px 18px;
+  min-height: 46px;
+}
+
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.timeline-item {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.timeline-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ==================== 全域 Toast ==================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  padding: 10px 18px;
+  font-size: 15px;
+  animation: toast-pop 140ms steps(2, end);
+}
+
+/* ==================== 像素動效 ==================== */
+.is-shaking {
+  animation: screen-shake 260ms steps(4, end);
+}
+
+@keyframes screen-shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 3px); }
+  50% { transform: translate(6px, -4px); }
+  75% { transform: translate(-4px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes hazard-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.45; }
+}
+
+@keyframes pulse-danger {
+  0%, 49% { transform: scale(1); }
+  50%, 100% { transform: scale(1.03); }
+}
+
+@keyframes panel-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ==================== 手機與窄螢幕 RWD ==================== */
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .title-card {
+    padding: 20px 14px;
+  }
+
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hud-stats,
+  .hud-controls {
+    justify-content: space-between;
+  }
+
+  .hud-timer-wrap {
+    max-width: none;
+  }
+
+  .choice-area {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-btn {
+    min-height: 82px;
+  }
+
+  .end-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .outcome-footer {
+    justify-content: stretch;
+  }
+
+  .outcome-footer .pixel-btn {
+    width: 100%;
+  }
+}
+
+/* 尊重系統減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

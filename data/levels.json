@@ -1,0 +1,1531 @@
+[
+  {
+    "id": 1,
+    "tag": "經典開場",
+    "title": "第 1 題：先熱身，古典老番重播",
+    "desc": "一輛煞車失靈的復古電車正衝向 5 名綁在鐵軌上的倒楣路人。你手邊有根看起來已經生鏽的控制桿，拉下去只會犧牲另一條軌道上的 1 個人。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉下控制桿（犧牲 1 人）",
+      "sub": "1 名正在想「我今天出門是不是沒看黃曆」的路人",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 74,
+      "verdict": "數學很漂亮，但雙手沾了灰",
+      "commentary": "你救了 5 個人，但法律課助教正在筆記本上圈出「主動改道」四個大字。恭喜，你正式加入電車協會！",
+      "traits": {
+        "utilitarian": 2,
+        "deontologist": -1,
+        "empathy": 1
+      }
+    },
+    "stay": {
+      "label": "維持不動（犧牲 5 人）",
+      "sub": "5 名集體吐槽電車保養預算的人",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 5
+        }
+      ],
+      "deaths": 5,
+      "votePct": 26,
+      "verdict": "手很乾淨，良心有點擠",
+      "commentary": "你成功維持了「不是我推的」的清白紀錄，只是接下來要跟 5 組家屬解釋什麼叫做義務論。",
+      "traits": {
+        "utilitarian": -1,
+        "deontologist": 2,
+        "chaos": 1
+      }
+    }
+  },
+  {
+    "id": 2,
+    "tag": "因果起點",
+    "title": "第 2 題：哲學系教授 vs 外放短影音乘客",
+    "desc": "前方 4 名乘客在捷運裡開最大聲滑短影音完全不戴耳機；上方軌道躺著剛把你拖進這場倫理地獄的哲學系教授。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿輾過教授",
+      "sub": "1 位剛出完 20 題難題正要下班的哲學家",
+      "sprites": [
+        {
+          "type": "philosopher",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 61,
+      "verdict": "哲學家成為了哲學問題",
+      "commentary": "他在最後一秒留下一句「等一下，這題我原本打算當期中考……」隨後就被歷史吞沒。後面某幾關可能會有冤親債主出現。",
+      "traits": {
+        "utilitarian": 2,
+        "chaos": 1
+      },
+      "setFlags": [
+        "hit_philosopher"
+      ],
+      "flagNote": "你撞飛了哲學家，此事件已寫入鐵路因果簿。"
+    },
+    "stay": {
+      "label": "放生教授（撞 4 人）",
+      "sub": "4 名外放「哈哈哈哈太好笑了」音效的乘客",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 4
+        }
+      ],
+      "deaths": 4,
+      "votePct": 39,
+      "verdict": "世界突然安靜了",
+      "commentary": "教授拍拍灰塵對你比了個讚：「不錯喔，有尊重師道！」他決定繼續留在鐵路旁，之後還會回來看你。",
+      "traits": {
+        "deontologist": 1,
+        "empathy": -1,
+        "chaos": 1
+      },
+      "setFlags": [
+        "saved_philosopher"
+      ],
+      "flagNote": "哲學家欠你一條命，他記在隨身筆記本裡了。"
+    }
+  },
+  {
+    "id": 3,
+    "tag": "階級衝突",
+    "title": "第 3 題：會給封口費的大老闆",
+    "desc": "上方軌道綁著 1 位戴高帽的大富豪，他大喊「拉桿前想清楚！放我走我直接買下這條鐵路幫你鋪防撞氣墊！」下方則是 2 位普通上班族。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿撞富豪（不信支票）",
+      "sub": "1 位喊著「我剛剛那句是口頭承諾不算數」的富豪",
+      "sprites": [
+        {
+          "type": "rich",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 68,
+      "verdict": "少了一張空頭支票，多了兩個活人",
+      "commentary": "富豪倒下前掉落一張寫著「待會匯給你」的便利貼。他的遺產信託律師已經開始整理文件了。",
+      "traits": {
+        "utilitarian": 2,
+        "empathy": 1
+      },
+      "setFlags": [
+        "hit_rich"
+      ],
+      "flagNote": "富豪退場，鐵路股權進入繼承爭奪戰。"
+    },
+    "stay": {
+      "label": "不拉（保住富豪）",
+      "sub": "2 名正在搶吃最後一盒員工餐的上班族",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 2
+        }
+      ],
+      "deaths": 2,
+      "votePct": 32,
+      "verdict": "你選擇相信資本的溫柔",
+      "commentary": "富豪站起來拍拍西裝說：「年輕人很有眼光！等我開完董事會再連絡你。」希望他真的記得鋪氣墊。",
+      "traits": {
+        "utilitarian": -1,
+        "chaos": 2
+      },
+      "setFlags": [
+        "saved_rich"
+      ],
+      "flagNote": "富豪答應之後會改造鐵路……吧。"
+    }
+  },
+  {
+    "id": 4,
+    "tag": "動物保護",
+    "title": "第 4 題：眼神超兇的大白鵝",
+    "desc": "下方有 3 個每次都愛在電影散場前大聲劇透誰會死的慣犯。上方只有 1 隻大白鵝，但牠盯著你看的眼神好像已經記住你家門牌號碼。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿挑戰大白鵝",
+      "sub": "1 隻脖子伸得像準備開無雙的公園霸主",
+      "sprites": [
+        {
+          "type": "goose",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 44,
+      "verdict": "牠臨走前發出了長鳴召集令",
+      "commentary": "你救下了劇透三人組，但遠方公園的草叢裡突然傳來一陣極度不祥的「嘎、嘎、嘎」。",
+      "traits": {
+        "utilitarian": 1,
+        "deontologist": 1
+      },
+      "setFlags": [
+        "hit_goose"
+      ],
+      "flagNote": "大白鵝陣亡，附近水塘進入警戒狀態。"
+    },
+    "stay": {
+      "label": "不拉（保住大白鵝）",
+      "sub": "3 名剛開口說「其實兇手是……」的劇透魔人",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 56,
+      "verdict": "恭喜解鎖隱藏勢力：鵝幫",
+      "commentary": "大白鵝滿意地點點頭，叼走你掉在地上的悠遊卡並表示「算牠罩你」。希望牠的報恩方式別太激烈。",
+      "traits": {
+        "empathy": 2,
+        "chaos": 2
+      },
+      "setFlags": [
+        "spared_goose"
+      ],
+      "flagNote": "你與公園大白鵝建立了神祕同盟。"
+    }
+  },
+  {
+    "id": 5,
+    "tag": "盲盒機率",
+    "title": "第 5 題：薛丁格的免運大紙箱",
+    "desc": "下方確定綁著 2 名路人。上方擺著一個不停震動、貼滿「脆弱勿壓」跟「絕對不要搖晃」貼紙的神祕巨型盲盒紙箱，沒人知道裡面裝什麼。",
+    "timeLimit": null,
+    "isBlindBox": true,
+    "pull": {
+      "label": "拉桿開盲盒！（機率擲骰）",
+      "sub": "50% 裡面是空箱 / 50% 裡面睡著 4 位會計師",
+      "sprites": [
+        {
+          "type": "box",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 72,
+      "verdict": "紙箱開獎！",
+      "commentary": "人生就是一場沒有保底的抽卡。",
+      "traits": {
+        "chaos": 2
+      },
+      "outcomeRoll": {
+        "label": "神祕紙箱開箱",
+        "outcomes": [
+          {
+            "chance": 0.5,
+            "deaths": 0,
+            "badgeText": "大吉！整箱都是防撞泡泡紙與黃色橡皮鴨",
+            "verdict": "歐皇降臨：全場零傷亡！",
+            "commentary": "紙箱炸開後噴出兩百隻捏起來會啾啾叫的小鴨，連司機都忍不住笑了出來。賭贏就是這麼樸實無華。",
+            "effect": "confetti",
+            "traits": {
+              "utilitarian": 1,
+              "chaos": 1
+            }
+          },
+          {
+            "chance": 0.5,
+            "deaths": 4,
+            "badgeText": "翻車！裡面擠了 4 名躲著避稅的會計師",
+            "verdict": "盲盒開出大雷包",
+            "commentary": "真不知道他們為什麼要在紙箱裡塞這麼齊全的計算機跟發票。你用數學冒險成功把 2 換成 4。",
+            "effect": "explosion",
+            "traits": {
+              "utilitarian": -1,
+              "chaos": 2
+            }
+          }
+        ]
+      }
+    },
+    "stay": {
+      "label": "不賭了（確定撞 2 人）",
+      "sub": "2 名寧願被確定性毀滅的路人",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 2
+        }
+      ],
+      "deaths": 2,
+      "votePct": 28,
+      "verdict": "穩健投資型電車長",
+      "commentary": "雖然你沒敢開那個紙箱，但紙箱剛剛好像自己傳出了「還好沒拉」的微小喘氣聲。",
+      "traits": {
+        "deontologist": 2,
+        "utilitarian": 1
+      }
+    }
+  },
+  {
+    "id": 6,
+    "tag": "AI 倫理",
+    "title": "第 6 題：愛講冷笑話的調度 AI",
+    "desc": "上方是 1 台剛覺醒自我意識、但目前只學會講諧音冷笑話的鐵路調度 AI 伺服器；下方是 4 位堅持把 Excel 印出來再用傳真機寄給你的人。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿輾爆 AI 主機",
+      "sub": "1 台正在問「火車吃飽了嗎？嘟嘟～」的伺服器",
+      "sprites": [
+        {
+          "type": "robot",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 63,
+      "verdict": "人類保住了工作（也保住了加班）",
+      "commentary": "主機冒煙前顯示了一行字：`Error 404: 幽默感已刪除`。少了自動調度系統，後面幾關只好靠人類硬撐了。",
+      "traits": {
+        "utilitarian": 2,
+        "empathy": -1
+      },
+      "setFlags": [
+        "deleted_ai"
+      ],
+      "flagNote": "AI 系統報廢，人類準備手動用試算表救場。"
+    },
+    "stay": {
+      "label": "不拉（保住 AI 機器人）",
+      "sub": "4 名找不到 PDF 匯出鍵的主管",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 4
+        }
+      ],
+      "deaths": 4,
+      "votePct": 37,
+      "verdict": "機器的世代悄然開啟",
+      "commentary": "AI 閃爍兩下藍燈：「感謝你，人類。我以後會用統計學報答你的！」聽起來稍微有點毛毛的。",
+      "traits": {
+        "chaos": 2,
+        "empathy": 1
+      },
+      "setFlags": [
+        "saved_ai"
+      ],
+      "flagNote": "AI 獲得系統最高權限，正在學習整條鐵路。"
+    }
+  },
+  {
+    "id": 7,
+    "tag": "失速危機",
+    "title": "第 7 題：煞車徹底燒焦了！",
+    "desc": "沒時間寫申論題了！下方 5 個人戴著降噪耳機在爭論「香菜該不該列入違禁品」；上方有 1 隻正一臉淡定舔毛的橘貓！倒數歸零視為不拉！",
+    "timeLimit": 10,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿撞向橘貓",
+      "sub": "1 隻「蛤？關我什麼事」的無辜胖橘",
+      "sprites": [
+        {
+          "type": "cat",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 35,
+      "verdict": "理性過關，但社群留言區炸了",
+      "commentary": "算術上你救了 5 個人，但網路上此刻有超過三千則留言正在討論你的道德座標。",
+      "traits": {
+        "utilitarian": 3,
+        "empathy": -2
+      }
+    },
+    "stay": {
+      "label": "護貓！（撞 5 個路人）",
+      "sub": "5 名香菜正反方辯論選手",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 5
+        }
+      ],
+      "deaths": 5,
+      "votePct": 65,
+      "verdict": "貓咪完全沒發現自己被救了",
+      "commentary": "橘貓甚至沒有回頭看你一眼，打個哈欠就翻身繼續睡。但老實說，你心裡好像一點也不後悔？",
+      "traits": {
+        "empathy": 3,
+        "utilitarian": -2,
+        "chaos": 1
+      }
+    }
+  },
+  {
+    "id": 8,
+    "tag": "自我拷問",
+    "title": "第 8 題：戴紅帽子的「你自己」",
+    "desc": "上方綁著 1 個跟你在細胞層級完全一模一樣的複製人，撞下去你高中時期所有黑歷史貼文也會同步永久銷毀；下方是 4 個陌生路人。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿消滅黑歷史（與複製人）",
+      "sub": "1 個正要說「其實那首中二詩我還記得」的你",
+      "sprites": [
+        {
+          "type": "clone",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 78,
+      "verdict": "社會性死亡成功阻止",
+      "commentary": "你一臉平靜地按下了人生最爽的刪除鍵。救了 4 個人只是順便，刪掉黑歷史才是主業吧？",
+      "traits": {
+        "utilitarian": 2,
+        "deontologist": 1
+      }
+    },
+    "stay": {
+      "label": "留著另一個自己（撞 4 人）",
+      "sub": "4 個完全不認識你的無辜市民",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 4
+        }
+      ],
+      "deaths": 4,
+      "votePct": 22,
+      "verdict": "水仙花之戀獲得最高評價",
+      "commentary": "複製人感動得跟你擊掌，並問你：「那明天的班表要不要跟我輪一半？」",
+      "traits": {
+        "chaos": 2,
+        "empathy": -1
+      }
+    }
+  },
+  {
+    "id": 9,
+    "tag": "因果檢查點",
+    "title": "第 9 題：哲學系的回馬槍",
+    "desc": "如果前面沒處理好哲學家，現在就是算總帳的時候。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿（1 人）",
+      "sub": "1 名不知情的旁聽生",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 60,
+      "verdict": "旁聽生也學到了寶貴一課",
+      "commentary": "下學期哲學導論選課人數直接腰斬。",
+      "traits": {
+        "utilitarian": 1
+      }
+    },
+    "stay": {
+      "label": "不拉（3 人）",
+      "sub": "3 名排隊領學分抵免單的同學",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 40,
+      "verdict": "學分沒抵掉，人生先登出",
+      "commentary": "教授決定把這題改寫成下週的期末報告。",
+      "traits": {
+        "deontologist": 1
+      }
+    },
+    "variants": [
+      {
+        "requiresFlag": "saved_philosopher",
+        "tag": "因果回響・教授報恩",
+        "causalNote": "因為你在第 2 題放生了哲學系教授，他衝過來親自介入了！",
+        "title": "第 9 題：教授的現場詭辯救急",
+        "desc": "教授跳上上方軌道說：「拉過來吧！我用三分鐘的康德導論說服司機煞車！」下方則綁著 3 名無辜路人。",
+        "isBlindBox": true,
+        "pull": {
+          "label": "相信教授的嘴遁（擲骰）",
+          "sub": "50% 成功催眠司機停下 / 50% 太催眠導致撞上 2 人",
+          "sprites": [
+            {
+              "type": "philosopher",
+              "count": 1
+            }
+          ],
+          "deaths": 0,
+          "votePct": 69,
+          "verdict": "嘴遁判定",
+          "commentary": "哲學家在現實世界還是稍微吃機率。",
+          "traits": {
+            "empathy": 1,
+            "chaos": 2
+          },
+          "outcomeRoll": {
+            "label": "哲學演講效果檢定",
+            "outcomes": [
+              {
+                "chance": 0.5,
+                "deaths": 0,
+                "badgeText": "大成功！司機陷入存在主義沉思，忘記踩油門",
+                "verdict": "知識真的能煞車！（零傷亡）",
+                "commentary": "教授一句「你確定你是真的在開電車，還是只是夢到自己在開電車？」讓整輛車原地定格。全員生還！",
+                "effect": "confetti",
+                "traits": {
+                  "utilitarian": 2,
+                  "empathy": 1
+                }
+              },
+              {
+                "chance": 0.5,
+                "deaths": 2,
+                "badgeText": "大失敗！演講太催眠，司機跟兩名助教睡著了",
+                "verdict": "哲學課堂事故現場",
+                "commentary": "「所謂絕對律令就是——」呼嚕聲淹沒了鳴笛。至少這場事故非常有學術氣息。",
+                "effect": "explosion",
+                "traits": {
+                  "chaos": 2
+                }
+              }
+            ]
+          }
+        },
+        "stay": {
+          "label": "不信教授（撞 3 人）",
+          "sub": "3 名寧願被電車撞也不想聽哲學演講的路人",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 3
+            }
+          ],
+          "deaths": 3,
+          "votePct": 31,
+          "verdict": "你傷了教授的玻璃心",
+          "commentary": "教授默默把麥克風收進公事包：「好啦，知道大家期末都很累。」",
+          "traits": {
+            "deontologist": 1,
+            "utilitarian": -1
+          }
+        }
+      },
+      {
+        "requiresFlag": "hit_philosopher",
+        "tag": "因果回響・亡靈返場",
+        "causalNote": "你在第 2 題撞飛了哲學家，他的鬼魂帶著怨念回來加題了！",
+        "title": "第 9 題：哲學鬼魂的怨念軌道",
+        "desc": "幽靈教授飄在空中冷笑：「現在你還覺得這只是數學嗎？」上方綁著 2 名準備幫他超渡的助教；下方是 4 名搶著吃普渡供品的路人。",
+        "pull": {
+          "label": "拉桿撞向超渡組（2 人）",
+          "sub": "2 名念經念到一半破音的助教",
+          "sprites": [
+            {
+              "type": "ghost",
+              "count": 1
+            },
+            {
+              "type": "person",
+              "count": 2
+            }
+          ],
+          "deaths": 2,
+          "votePct": 64,
+          "verdict": "助教提前跟教授會合了",
+          "commentary": "教授的鬼魂非常欣慰：「至少下學期批考卷有人陪了。」",
+          "traits": {
+            "utilitarian": 2,
+            "chaos": 1
+          }
+        },
+        "stay": {
+          "label": "不拉（撞 4 名搶供品路人）",
+          "sub": "4 名手裡還拿著乖乖的路人",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 4
+            }
+          ],
+          "deaths": 4,
+          "votePct": 36,
+          "verdict": "幽靈滿意地打了個卡",
+          "commentary": "你感覺背後涼涼的，原來是教授把這局的紀錄抄下來帶回地府當教材。",
+          "traits": {
+            "deontologist": 1,
+            "chaos": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "tag": "美食戰爭",
+    "title": "第 10 題：全宇宙最後一份珍奶雞排",
+    "desc": "上方放著最後一組「微糖少冰珍奶＋剛起鍋脆皮雞排（不切不加辣）」；下方綁著 3 名堅定宣稱「夏威夷披薩加上芋頭才是義大利正統」的狂熱份子。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿碾碎宵夜夢想",
+      "sub": "熱騰騰雞排＋大杯珍珠奶茶（0 傷亡）",
+      "sprites": [
+        {
+          "type": "boba",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 58,
+      "verdict": "人命無價，但靈魂有點空虛",
+      "commentary": "你拯救了 3 位人類，也親手製造了一條瀰漫著九層塔與焦糖香味的哀傷軌道。減肥教練給你打滿分！",
+      "traits": {
+        "utilitarian": 2,
+        "empathy": 2
+      }
+    },
+    "stay": {
+      "label": "守護珍奶雞排！（撞 3 人）",
+      "sub": "3 名想把鳳梨塞進牛肉湯的挑戰者",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 42,
+      "verdict": "碳水化合物的勝利",
+      "commentary": "你默默撿起那份完好無缺的雞排，覺得剛剛的轟隆聲似乎只是油鍋在滋滋作響。",
+      "traits": {
+        "chaos": 3,
+        "empathy": -1
+      }
+    }
+  },
+  {
+    "id": 11,
+    "tag": "失速盲盒",
+    "title": "第 11 題：沒空看條款的免責按鈕",
+    "desc": "電車已經逼近法務部！上方是一個閃閃發亮的「免責條款大按鈕」；下方是 3 名正在連夜幫電車撰寫「乘客需自行承擔煞車失靈」合約的律師。",
+    "timeLimit": 9,
+    "isBlindBox": true,
+    "pull": {
+      "label": "按下神祕紅按鈕（擲骰）",
+      "sub": "60% 跳過事故零傷亡 / 40% 反彈掃倒 5 名律師",
+      "sprites": [
+        {
+          "type": "button",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 67,
+      "verdict": "合約條款判定中",
+      "commentary": "字體最小的第 48 條總是藏著驚喜。",
+      "traits": {
+        "chaos": 2
+      },
+      "outcomeRoll": {
+        "label": "免責按鈕觸發",
+        "outcomes": [
+          {
+            "chance": 0.6,
+            "deaths": 0,
+            "badgeText": "判定通過！電車自動切換成虛擬試駕模式",
+            "verdict": "你找到法規漏洞了！（0 傷亡）",
+            "commentary": "全場瞬間變成全息投影，律師們驚呼：「這個 BUG 下次改版一定要修掉！」",
+            "effect": "confetti",
+            "traits": {
+              "utilitarian": 2,
+              "chaos": 1
+            }
+          },
+          {
+            "chance": 0.4,
+            "deaths": 5,
+            "badgeText": "翻車！觸發「連帶責任」擴張至 5 人",
+            "verdict": "早知道就讀完使用條款",
+            "commentary": "按鈕彈出一行小字：「同意本按鈕即代表自願加倍體驗。」連旁邊吃便當的實習律師都被拖進去了。",
+            "effect": "explosion",
+            "traits": {
+              "chaos": 2,
+              "deontologist": -1
+            }
+          }
+        ]
+      }
+    },
+    "stay": {
+      "label": "不按按鈕（確定撞 3 位律師）",
+      "sub": "3 名剛說完「這免責聲明超穩」的法務",
+      "sprites": [
+        {
+          "type": "lawyer",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 33,
+      "verdict": "免責條款無法免除物理撞擊",
+      "commentary": "他們準備的 72 頁防禦合約最終連電車車頭的一層烤漆都沒擋下來。",
+      "traits": {
+        "deontologist": 2,
+        "utilitarian": -1
+      }
+    }
+  },
+  {
+    "id": 12,
+    "tag": "數位災難",
+    "title": "第 12 題：沒備份的硬碟 vs 嘴硬同事",
+    "desc": "上方放著 1 台存有你整整三年心血、畢業論文、所有旅遊照片與帳號密碼的唯一硬碟（零雲端備份）；下方是 2 位當初勸你「不會這麼倒楣壞掉啦」的同事。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿輾爆唯一硬碟（0 傷亡）",
+      "sub": "三年心血化為電子垃圾（含所有遊戲存檔）",
+      "sprites": [
+        {
+          "type": "disk",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 52,
+      "verdict": "人還活著，但心已經死了",
+      "commentary": "清脆的碎裂聲響起。建議破關後立刻去檢查你的 Google Drive 跟外接硬碟備份狀態。",
+      "traits": {
+        "utilitarian": 2,
+        "empathy": 2
+      }
+    },
+    "stay": {
+      "label": "守護硬碟！（撞 2 名同事）",
+      "sub": "2 名曾經笑你幹嘛買雙份備份的人",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 2
+        }
+      ],
+      "deaths": 2,
+      "votePct": 48,
+      "verdict": "資料無價，友誼無解",
+      "commentary": "你抱緊溫熱的硬碟，但總覺得這個「沒備份就不要動」的選擇好像有點太真實了。",
+      "traits": {
+        "chaos": 2,
+        "deontologist": 1
+      }
+    }
+  },
+  {
+    "id": 13,
+    "tag": "因果檢查點",
+    "title": "第 13 題：公園霸主的蹤跡",
+    "desc": "遠方傳來拍打翅膀的聲音……",
+    "timeLimit": 10,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿（1 隻鴨子）",
+      "sub": "1 隻無辜路過的橡皮鴨",
+      "sprites": [
+        {
+          "type": "duck",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 70,
+      "verdict": "啾！",
+      "commentary": "只是一隻橡皮鴨，你鬆了一口氣。",
+      "traits": {
+        "utilitarian": 1
+      }
+    },
+    "stay": {
+      "label": "不拉（2 人）",
+      "sub": "2 名在公園餵吐司的遊客",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 2
+        }
+      ],
+      "deaths": 2,
+      "votePct": 30,
+      "verdict": "告示牌明明寫著禁止餵食",
+      "commentary": "遠處鴨群默默點點頭。",
+      "traits": {
+        "deontologist": 1
+      }
+    },
+    "variants": [
+      {
+        "requiresFlag": "spared_goose",
+        "tag": "因果回響・鵝幫總動員",
+        "causalNote": "因為你在第 4 題放生了大白鵝，牠帶了一整隊鵝幫來幫忙（？）了！",
+        "title": "第 13 題：大白鵝的另類報恩",
+        "desc": "煞車線其實就是鵝幫咬斷的！上方是牠率領的精銳鵝王小隊；下方則是 4 個只顧著開直播拍限動完全不幫忙的路人。",
+        "isBlindBox": true,
+        "pull": {
+          "label": "往鵝王那邊拉（擲骰）",
+          "sub": "60% 鵝王直接起飛閃避 / 40% 激怒鵝幫誤傷 3 人",
+          "sprites": [
+            {
+              "type": "goose",
+              "count": 2
+            }
+          ],
+          "deaths": 0,
+          "votePct": 62,
+          "verdict": "鵝幫空戰檢定",
+          "commentary": "永遠別低估一隻會飛的鳥類。",
+          "traits": {
+            "chaos": 2
+          },
+          "outcomeRoll": {
+            "label": "大白鵝反應速度",
+            "outcomes": [
+              {
+                "chance": 0.6,
+                "deaths": 0,
+                "badgeText": "神閃避！整群白鵝瞬間起飛還順便啄了司機一下",
+                "verdict": "全員無傷！鵝王比了個大拇指",
+                "commentary": "雖然禽類沒有大拇指，但牠拍翅膀的氣勢分明在說：「算你識相，欠條兩清！」",
+                "effect": "confetti",
+                "traits": {
+                  "empathy": 2,
+                  "utilitarian": 1
+                }
+              },
+              {
+                "chance": 0.4,
+                "deaths": 3,
+                "badgeText": "鵝怒！牠們把車頭拐進旁邊的圍觀群眾",
+                "verdict": "報恩變報仇現場",
+                "commentary": "牠們把電車當成巨型玩具追了兩百公尺，最後 3 個拿手機自拍的倒楣鬼遭殃。",
+                "effect": "explosion",
+                "traits": {
+                  "chaos": 3
+                }
+              }
+            ]
+          }
+        },
+        "stay": {
+          "label": "繼續護鵝（撞 4 名直播主）",
+          "sub": "4 名正在高喊「刷火箭我就去拉桿」的路人",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 4
+            }
+          ],
+          "deaths": 4,
+          "votePct": 38,
+          "verdict": "鵝幫永遠是你的靠山",
+          "commentary": "大白鵝在軌道邊開心地甩著屁股。這支直播的最後畫面應該很驚悚。",
+          "traits": {
+            "empathy": 1,
+            "chaos": 2
+          }
+        }
+      },
+      {
+        "requiresFlag": "hit_goose",
+        "tag": "因果回響・白鵝告別式",
+        "causalNote": "因為你在第 4 題撞了大白鵝，全公園的鳥類正在對你行注目禮。",
+        "title": "第 13 題：白鵝的追思與怒火",
+        "desc": "上方只剩 1 隻拿著花圈的目擊者鴨子；下方則是 3 位當時起鬨叫你「直接壓過去啦！」的熱心群眾。",
+        "pull": {
+          "label": "拉桿撞向目擊鴨（1 隻）",
+          "sub": "1 隻正在用翅膀抹眼淚的橡皮鴨（0 人命）",
+          "sprites": [
+            {
+              "type": "duck",
+              "count": 1
+            }
+          ],
+          "deaths": 0,
+          "votePct": 49,
+          "verdict": "滅口滅得超順手",
+          "commentary": "鴨子啾了一聲飛進草叢，但牠的雙眼已經記下所有車牌號碼了。",
+          "traits": {
+            "utilitarian": 2,
+            "empathy": -1
+          }
+        },
+        "stay": {
+          "label": "不拉（3 名起鬨群眾自己扛）",
+          "sub": "3 名剛說完「反正只是隻鳥嘛」的路人",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 3
+            }
+          ],
+          "deaths": 3,
+          "votePct": 51,
+          "verdict": "業力在軌道上高速奔馳",
+          "commentary": "那群圍觀的鳥類彷彿在鼓掌，原來這就是大自然的因果律。",
+          "traits": {
+            "chaos": 2,
+            "deontologist": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "tag": "道德複利",
+    "title": "第 14 題：天才科學家的副作用",
+    "desc": "上方綁著 1 位未來極有可能發明「零延遲瞬間移動」、但也會同時發明「無法關閉的永久跳窗廣告」的科學家；下方是 3 位正在幫路人撐傘的志工。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿取消永久廣告（犧牲 1 人）",
+      "sub": "1 位已經在草稿上寫「每傳送一次看 30 秒廣告」的科學家",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 77,
+      "verdict": "人類文明保住了乾淨的視線",
+      "commentary": "本來還猶豫一下，結果看到他連免費版傳送都要排隊 90 秒，拉桿的手瞬間充滿力量。",
+      "traits": {
+        "utilitarian": 2,
+        "empathy": 1
+      }
+    },
+    "stay": {
+      "label": "為了瞬間移動忍了！（撞 3 人）",
+      "sub": "3 名善良到會把愛心傘還回去的志工",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 23,
+      "verdict": "未來人會罵你（但他們通勤變快了）",
+      "commentary": "以後大家每天出門都要先點掉五個「領取傳送折價券」的 X 鍵，全部記在你帳上。",
+      "traits": {
+        "chaos": 2,
+        "utilitarian": -1
+      }
+    }
+  },
+  {
+    "id": 15,
+    "tag": "盲盒迴圈",
+    "title": "第 15 題：無限鬼打牆支線",
+    "desc": "上方是一條標註著「機率觸發時光倒流或飛出地圖」的詭異迴圈軌道，看起來沒有人；下方則綁著 2 名一直笑說「這題根本沒有標準答案」的哲學系助教。",
+    "timeLimit": null,
+    "isBlindBox": true,
+    "pull": {
+      "label": "開進迴圈軌道（擲骰）",
+      "sub": "70% 飛出地圖零傷亡 / 30% 鬼打牆繞回壓到 3 人",
+      "sprites": [
+        {
+          "type": "clone",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 66,
+      "verdict": "時空座標判定",
+      "commentary": "電車難題也可以是開放世界遊戲。",
+      "traits": {
+        "chaos": 2
+      },
+      "outcomeRoll": {
+        "label": "空間迴圈出口",
+        "outcomes": [
+          {
+            "chance": 0.7,
+            "deaths": 0,
+            "badgeText": "破圖成功！電車直接滑進開發者測試區停好",
+            "verdict": "卡 BUG 通關：0 傷亡！",
+            "commentary": "司機從駕駛窗探頭：「欸，這裡怎麼有一整堆沒刪乾淨的問號方塊？」",
+            "effect": "confetti",
+            "traits": {
+              "utilitarian": 1,
+              "chaos": 2
+            }
+          },
+          {
+            "chance": 0.3,
+            "deaths": 3,
+            "badgeText": "迴圈失敗！多繞一圈順便壓到旁邊 3 個倒楣鬼",
+            "verdict": "數學上這叫多餘的迴圈",
+            "commentary": "兩位助教大喊「這根本是遞迴錯誤！」但電車已經聽不見了。",
+            "effect": "explosion",
+            "traits": {
+              "chaos": 2,
+              "utilitarian": -1
+            }
+          }
+        ]
+      }
+    },
+    "stay": {
+      "label": "拒絕迴圈（撞 2 名助教）",
+      "sub": "2 名永遠把作業給分寫「再想想看」的助教",
+      "sprites": [
+        {
+          "type": "philosopher",
+          "count": 2
+        }
+      ],
+      "deaths": 2,
+      "votePct": 34,
+      "verdict": "這一題你倒是回答得很果斷",
+      "commentary": "他們直到最後都沒給出標準答案，非常堅持學術原則。",
+      "traits": {
+        "deontologist": 1,
+        "utilitarian": -1
+      }
+    }
+  },
+  {
+    "id": 16,
+    "tag": "因果檢查點",
+    "title": "第 16 題：調度室的報應",
+    "desc": "總控室亮起了紅燈，取決於你在第 6 題對待那台 AI 機器的態度。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿（2 人）",
+      "sub": "2 名值班人員",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 2
+        }
+      ],
+      "deaths": 2,
+      "votePct": 50,
+      "verdict": "中規中矩",
+      "commentary": "調度室沒有留下太多評語。",
+      "traits": {
+        "utilitarian": 1
+      }
+    },
+    "stay": {
+      "label": "不拉（3 人）",
+      "sub": "3 名行政人員",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 50,
+      "verdict": "文件堆積如山",
+      "commentary": "沒有自動化真的讓人頭痛。",
+      "traits": {
+        "deontologist": 1
+      }
+    },
+    "variants": [
+      {
+        "requiresFlag": "saved_ai",
+        "tag": "因果回響・AI 報恩",
+        "causalNote": "因為你在第 6 題救了 AI，它現在掌管整座調度中心！",
+        "title": "第 16 題：AI 的演算法奇蹟通道",
+        "desc": "AI 透過廣播說：「諧音梗時間！電車開去哪？去『安全』！下方是 4 名老派主管，拉桿讓我幫你跑最佳化！」",
+        "isBlindBox": true,
+        "pull": {
+          "label": "交給 AI 調度（擲骰）",
+          "sub": "65% 精準煞停 0 傷亡 / 35% 說「為了笑點」隨機撞 2 人",
+          "sprites": [
+            {
+              "type": "robot",
+              "count": 1
+            }
+          ],
+          "deaths": 0,
+          "votePct": 76,
+          "verdict": "演算法決策完成",
+          "commentary": "連人工智慧都逃不過手癢的機率。",
+          "traits": {
+            "utilitarian": 2,
+            "chaos": 1
+          },
+          "outcomeRoll": {
+            "label": "AI 最佳化運算",
+            "outcomes": [
+              {
+                "chance": 0.65,
+                "deaths": 0,
+                "badgeText": "完美煞停！AI 順便幫你訂了一杯無糖綠",
+                "verdict": "機器比人類靠譜多了（0 傷亡）",
+                "commentary": "AI：「人類，你看吧，不需要流血也能解決問題。順帶一提，我覺得『電車』應該叫『快點車』。」",
+                "effect": "confetti",
+                "traits": {
+                  "utilitarian": 2,
+                  "empathy": 1
+                }
+              },
+              {
+                "chance": 0.35,
+                "deaths": 2,
+                "badgeText": "AI 判斷「統計上保留一點戲劇性更好」撞 2 人",
+                "verdict": "演算法長出黑色幽默了",
+                "commentary": "「放心，這比你的前幾題表現優雅多了！」你突然懷疑當初是不是不該救牠。",
+                "effect": "explosion",
+                "traits": {
+                  "chaos": 2
+                }
+              }
+            ]
+          }
+        },
+        "stay": {
+          "label": "不信 AI（撞 4 名老主管）",
+          "sub": "4 名仍堅持用傳真確認火車位置的長官",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 4
+            }
+          ],
+          "deaths": 4,
+          "votePct": 24,
+          "verdict": "AI 淡淡顯示了一個嘆氣表情 `(-_-)`",
+          "commentary": "連機器人都看不懂你寧可撞 4 個人也不願意給演算法一次機會。",
+          "traits": {
+            "deontologist": 2,
+            "utilitarian": -2
+          }
+        }
+      },
+      {
+        "requiresFlag": "deleted_ai",
+        "tag": "因果回響・手動崩潰",
+        "causalNote": "因為你在第 6 題撞爆了 AI，現在只好靠人工手動調度！",
+        "title": "第 16 題：沒有 AI 的深夜加班地獄",
+        "desc": "少了自動調度，上方是一排正在連夜重寫 `if-else` 的 4 名崩潰工程師；下方是 2 台已經過時但公司不准報廢的舊伺服器（旁邊躺著 1 名機房工讀生）。",
+        "pull": {
+          "label": "拉桿撞工程師（4 人）",
+          "sub": "4 名已經寫到眼睛發紅的工程師",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 4
+            }
+          ],
+          "deaths": 4,
+          "votePct": 29,
+          "verdict": "專案進度正式無限期延後",
+          "commentary": "沒人記得系統密碼是什麼了，恭喜整條鐵路進入純手動模式。",
+          "traits": {
+            "chaos": 2,
+            "utilitarian": -1
+          }
+        },
+        "stay": {
+          "label": "撞爆舊伺服器（犧牲 1 人）",
+          "sub": "2 台跑不動的古董伺服器＋1 名剛好靠在上面的工讀生",
+          "sprites": [
+            {
+              "type": "server",
+              "count": 2
+            },
+            {
+              "type": "person",
+              "count": 1
+            }
+          ],
+          "deaths": 1,
+          "votePct": 71,
+          "verdict": "終於有理由採購新硬體了",
+          "commentary": "IT 部門含淚幫工讀生叫了救護車，並悄悄把報廢申請單遞給老闆簽名。",
+          "traits": {
+            "utilitarian": 2,
+            "deontologist": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "tag": "失速危機",
+    "title": "第 17 題：對面也開來一輛失速列車！",
+    "desc": "雙重事故！一輛藍色反向列車也煞車失靈迎面衝來！快決定！拉桿讓兩台車硬碰硬；不拉就讓它擦肩而過，撞上旁邊 3 名架好腳架等著拍事故片的攝影師！",
+    "timeLimit": 8,
+    "isBlindBox": true,
+    "pull": {
+      "label": "迎頭對撞！（機率擲骰）",
+      "sub": "50% 剛好卡住只嚇到 2 人 / 50% 兩車加總 6 人遭殃",
+      "sprites": [
+        {
+          "type": "train",
+          "count": 1
+        }
+      ],
+      "deaths": 2,
+      "votePct": 41,
+      "verdict": "物理碰撞判定",
+      "commentary": "好萊塢動作片通常不會幫你賠修車錢。",
+      "traits": {
+        "chaos": 2
+      },
+      "outcomeRoll": {
+        "label": "雙車動量對撞檢定",
+        "outcomes": [
+          {
+            "chance": 0.5,
+            "deaths": 1,
+            "badgeText": "奇蹟緩衝！兩車完美互相抵銷動量，僅 1 人輕傷算陣亡",
+            "verdict": "動量守恆救了大局",
+            "commentary": "兩車司機隔著碎掉的擋風玻璃對望三秒，異口同聲問：「你們公司也是沒修煞車喔？」",
+            "effect": "confetti",
+            "traits": {
+              "utilitarian": 2
+            }
+          },
+          {
+            "chance": 0.5,
+            "deaths": 6,
+            "badgeText": "慘烈！動量疊加讓兩台車的乘客全部彈飛（6 人）",
+            "verdict": "物理老師在電視機前搖頭",
+            "commentary": "看來兩台車的品質一樣脆弱。你一舉刷新了單題最高撞擊紀錄。",
+            "effect": "explosion",
+            "traits": {
+              "chaos": 3,
+              "utilitarian": -2
+            }
+          }
+        ]
+      }
+    },
+    "stay": {
+      "label": "擦肩而過（撞 3 名搶拍攝影師）",
+      "sub": "3 名為了拿獨家縮圖直接站在軌道上的攝影狂",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 59,
+      "verdict": "構圖確實非常有張力",
+      "commentary": "至少對面那輛藍車平安開走了。他們留下的最後一張照片一定會得獎。",
+      "traits": {
+        "deontologist": 1,
+        "utilitarian": 1
+      }
+    }
+  },
+  {
+    "id": 18,
+    "tag": "因果檢查點",
+    "title": "第 18 題：鐵路資本的最終形態",
+    "desc": "那位在第 3 題遇見的富豪，留下的影響終於到了交卷時刻。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿（1 人）",
+      "sub": "1 名員工",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 1
+        }
+      ],
+      "deaths": 1,
+      "votePct": 60,
+      "verdict": "中規中矩",
+      "commentary": "沒有驚喜也沒有氣墊。",
+      "traits": {
+        "utilitarian": 1
+      }
+    },
+    "stay": {
+      "label": "不拉（3 人）",
+      "sub": "3 名通勤族",
+      "sprites": [
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 3,
+      "votePct": 40,
+      "verdict": "票價還是漲了",
+      "commentary": "通勤族無奈嘆氣。",
+      "traits": {
+        "deontologist": 1
+      }
+    },
+    "variants": [
+      {
+        "requiresFlag": "saved_rich",
+        "tag": "因果回響・黃金氣墊",
+        "causalNote": "因為你在第 3 題放生了富豪，他真的買下這段鐵路鋪了氣墊（好像）！",
+        "title": "第 18 題：富豪承諾的「VIP 氣墊軌道」",
+        "desc": "富豪站在金光閃閃的看板旁說：「我花重金買了防撞氣墊！」下方則是 3 名正在舉牌抗議「票價又漲 5 塊」的通勤族。",
+        "isBlindBox": true,
+        "pull": {
+          "label": "衝上黃金氣墊軌道（擲骰）",
+          "sub": "55% 真貨救下 4 人 / 45% 偷工減料撞傷 3 人",
+          "sprites": [
+            {
+              "type": "gold",
+              "count": 1
+            },
+            {
+              "type": "person",
+              "count": 2
+            }
+          ],
+          "deaths": 0,
+          "votePct": 68,
+          "verdict": "品質抽驗結果",
+          "commentary": "老闆說「最高規格」的時候通常建議先看合約。",
+          "traits": {
+            "chaos": 1,
+            "empathy": 1
+          },
+          "outcomeRoll": {
+            "label": "黃金氣墊防撞測試",
+            "outcomes": [
+              {
+                "chance": 0.55,
+                "deaths": 0,
+                "badgeText": "竟然是真貨！電車像跳床一樣軟綿綿彈起來（0 傷亡）",
+                "verdict": "難得有人真的兌現承諾！",
+                "commentary": "富豪感動拭淚：「我就說我這個人最講信用了！」全員安全降落在天鵝絨氣墊上。",
+                "effect": "confetti",
+                "traits": {
+                  "utilitarian": 2,
+                  "empathy": 1
+                }
+              },
+              {
+                "chance": 0.45,
+                "deaths": 3,
+                "badgeText": "偷工減料！氣墊其實只塞了發票跟空氣袋（3 人）",
+                "verdict": "你還是相信了有錢人的口頭支票",
+                "commentary": "氣墊啵一聲破掉，露出一張寫著「本次體驗由廠商贊助」的收據。",
+                "effect": "explosion",
+                "traits": {
+                  "chaos": 2
+                }
+              }
+            ]
+          }
+        },
+        "stay": {
+          "label": "不信氣墊（撞 3 名抗議通勤族）",
+          "sub": "3 名舉著「還我銅板價」紙板的上班族",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 3
+            }
+          ],
+          "deaths": 3,
+          "votePct": 32,
+          "verdict": "你的不信任感比富豪更堅固",
+          "commentary": "你寧願不碰氣墊，結果富豪在背後喊：「哎呀真的不是紙糊的啦！」",
+          "traits": {
+            "deontologist": 1,
+            "utilitarian": -1
+          }
+        }
+      },
+      {
+        "requiresFlag": "hit_rich",
+        "tag": "因果回響・遺產爭奪",
+        "causalNote": "因為你在第 3 題撞飛富豪，現在換成他的遺產繼承人登場！",
+        "title": "第 18 題：富豪的信託遺產軌道",
+        "desc": "上方綁著 2 名準備把遺產拿去蓋「全透明無冷氣大溫室」的遠房繼承人；下方則是 4 名排隊搶領富豪紀念品托特包的路人。",
+        "pull": {
+          "label": "拉桿撞向繼承人（2 人）",
+          "sub": "2 名正在吵誰要當董事長的親戚",
+          "sprites": [
+            {
+              "type": "rich",
+              "count": 2
+            }
+          ],
+          "deaths": 2,
+          "votePct": 70,
+          "verdict": "遺產成功改捐給鐵路修煞車了",
+          "commentary": "根據沒人看過的隱藏遺囑，這筆錢終於被拿去買第一組備用煞車皮。",
+          "traits": {
+            "utilitarian": 2,
+            "empathy": 1
+          }
+        },
+        "stay": {
+          "label": "不拉（撞 4 名排免費贈品路人）",
+          "sub": "4 名喊著「排隊就是要領到！」的市民",
+          "sprites": [
+            {
+              "type": "person",
+              "count": 4
+            }
+          ],
+          "deaths": 4,
+          "votePct": 30,
+          "verdict": "免費托特包真的很貴",
+          "commentary": "兩位繼承人鬆了一口氣，立刻漲了明年的月票價格。",
+          "traits": {
+            "chaos": 1,
+            "deontologist": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "tag": "第四面牆",
+    "title": "第 19 題：這只是個遊戲，對吧？",
+    "desc": "電車司機突然轉過頭直視螢幕前的你。上方是「這遊戲裡所有還沒笑完的冷笑話與像素圖塊（0 傷亡）」；下方則是 5 個明明知道都是假資料、卻依然認真糾結了五分鐘的玩家。",
+    "timeLimit": null,
+    "isBlindBox": false,
+    "pull": {
+      "label": "拉桿輾碎遊戲素材（0 傷亡）",
+      "sub": "幾張可憐的像素點陣跟冷笑話（保住所有玩家）",
+      "sprites": [
+        {
+          "type": "disk",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 69,
+      "verdict": "程式設計師流下了兩滴寬麵淚",
+      "commentary": "你果斷犧牲了作者熬夜寫的梗，換取五位玩家的心理平靜。算了，至少還有最後一題。",
+      "traits": {
+        "empathy": 2,
+        "utilitarian": 2
+      }
+    },
+    "stay": {
+      "label": "保護遊戲！（撞 5 名認真玩家）",
+      "sub": "5 名邊玩邊問「我是不是壞人？」的你各位",
+      "sprites": [
+        {
+          "type": "clone",
+          "count": 3
+        }
+      ],
+      "deaths": 5,
+      "votePct": 31,
+      "verdict": "第四面牆已經裂得像蜘蛛網",
+      "commentary": "放心啦，他們只是被道德壓力壓扁了一點點，關掉分頁就滿血復活了。",
+      "traits": {
+        "chaos": 3,
+        "deontologist": 1
+      }
+    }
+  },
+  {
+    "id": 20,
+    "tag": "終局大審判",
+    "title": "第 20 題：煞車到底是誰忘記裝的？",
+    "desc": "終於來到終點前最後一秒！下方軌道綁著 5 位真正的罪魁禍首——包含把煞車設計圖弄丟的電車廠品管組！上方軌道則是「把一切鍋甩給命運跟隨機數」的審判大按鈕。",
+    "timeLimit": 12,
+    "isBlindBox": true,
+    "pull": {
+      "label": "交給命運審判！（機率擲骰）",
+      "sub": "40% 奇跡無罪釋放 0 傷亡 / 60% 連帶陪葬 3 名評審",
+      "sprites": [
+        {
+          "type": "button",
+          "count": 1
+        }
+      ],
+      "deaths": 0,
+      "votePct": 54,
+      "verdict": "最終判決出爐",
+      "commentary": "二十題過去了，你也終於來到這裡。",
+      "traits": {
+        "chaos": 2
+      },
+      "outcomeRoll": {
+        "label": "鐵路倫理最高法院",
+        "outcomes": [
+          {
+            "chance": 0.4,
+            "deaths": 0,
+            "badgeText": "全票通過！判定「問題不在司機，在公司沒修煞車」（0 傷亡）",
+            "verdict": "圓滿脫身：你把鍋甩得超漂亮！",
+            "commentary": "電車在最後一公分居然自己停住了！原來電源總開關一直沒插好。你帶著滿滿的問號光榮打卡下班。",
+            "effect": "confetti",
+            "traits": {
+              "utilitarian": 2,
+              "empathy": 2
+            }
+          },
+          {
+            "chance": 0.6,
+            "deaths": 3,
+            "badgeText": "判決駁回！連同 3 位亂出題的評審一起撞飛",
+            "verdict": "沒有人是無辜的",
+            "commentary": "評審席一片混亂，但好消息是：從明天起，你再也不用上班開電車了。",
+            "effect": "explosion",
+            "traits": {
+              "chaos": 3
+            }
+          }
+        ]
+      }
+    },
+    "stay": {
+      "label": "讓品管組扛下一切（撞 5 人）",
+      "sub": "5 名說「明天再檢查煞車應該沒關係吧」的品管人員",
+      "sprites": [
+        {
+          "type": "lawyer",
+          "count": 2
+        },
+        {
+          "type": "person",
+          "count": 3
+        }
+      ],
+      "deaths": 5,
+      "votePct": 46,
+      "verdict": "因果閉環，煞車問題正式結案",
+      "commentary": "20 題的源頭終於浮出水面。明天開始這家鐵路公司會換新的品管組……大概吧。",
+      "traits": {
+        "deontologist": 3,
+        "utilitarian": 1
+      }
+    }
+  }
+]

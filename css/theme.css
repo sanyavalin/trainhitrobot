@@ -1,0 +1,440 @@
+/* =========================================================
+ * theme.css — 復古像素配色、字體、硬邊框與元件外觀
+ * 想更換整體配色或視覺風格，只要修改這個檔案即可。
+ * ========================================================= */
+
+/* 繁中開源點陣字型：俐方體 11 號 (SIL OFL 1.1) */
+@font-face {
+  font-family: "Cubic 11";
+  src: url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 字體設定 */
+  --font-display: "Press Start 2P", "Cubic 11", "DotGothic16", monospace;
+  --font-body: "Cubic 11", "DotGothic16", "PingFang TC", "Noto Sans TC", monospace;
+
+  /* 鐵道控制室暗色系 */
+  --bg-deep: #12101a;
+  --bg-grid: #191625;
+  --surface-1: #201c2f;
+  --surface-2: #2b2640;
+  --surface-inset: #151220;
+
+  /* 線框與文字 */
+  --border-light: #e9e0cf;
+  --border-mid: #6b618a;
+  --border-dark: #09070d;
+  --text-main: #f4efe6;
+  --text-muted: #b5acc7;
+
+  /* 語意強調色 */
+  --accent-yellow: #f5c542;
+  --accent-yellow-dark: #a67c10;
+  --accent-red: #e84855;
+  --accent-red-dark: #8f1d28;
+  --accent-teal: #38b6a8;
+  --accent-teal-dark: #196b62;
+  --accent-blue: #5c8df6;
+  --accent-blue-dark: #254896;
+  --accent-purple: #a875f8;
+  --accent-purple-dark: #5b31a3;
+
+  /* 硬邊像素陰影與圓角 */
+  --px-border: 3px;
+  --shadow-hard: 4px 4px 0 var(--border-dark);
+  --shadow-hard-sm: 2px 2px 0 var(--border-dark);
+  --radius-none: 0px;
+
+  /* 動效 */
+  --step-fast: 80ms steps(2, end);
+}
+
+/* 基礎文字與背景紋理 */
+body {
+  background-color: var(--bg-deep);
+  background-image:
+    linear-gradient(var(--bg-grid) 2px, transparent 2px),
+    linear-gradient(90deg, var(--bg-grid) 2px, transparent 2px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+}
+
+/* 輕量 CRT 掃描線 */
+.crt-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  opacity: 0.35;
+}
+
+/* 語意文字顏色工具 */
+.text-muted { color: var(--text-muted); }
+.text-red { color: var(--accent-red); }
+.text-yellow { color: var(--accent-yellow); }
+.text-teal { color: var(--accent-teal); }
+.text-blue { color: var(--accent-blue); }
+.text-purple { color: var(--accent-purple); }
+
+/* 像素面板外框 */
+.pixel-panel {
+  background-color: var(--surface-1);
+  border: var(--px-border) solid var(--border-mid);
+  border-radius: var(--radius-none);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    var(--shadow-hard);
+}
+
+/* 標題與副標題 */
+.title-kicker {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent-yellow);
+  text-transform: uppercase;
+}
+
+.game-logo {
+  font-family: var(--font-body);
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-main);
+  text-shadow: 4px 4px 0 var(--border-dark);
+}
+
+.logo-accent {
+  color: var(--accent-yellow);
+}
+
+.game-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(9px, 1.8vw, 12px);
+  color: var(--accent-teal);
+  letter-spacing: 0.06em;
+}
+
+.section-heading {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--accent-yellow);
+  border-bottom: 2px dashed var(--border-mid);
+  padding-bottom: 8px;
+}
+
+/* Canvas 畫框與像素清晰縮放 */
+.canvas-frame {
+  background-color: var(--surface-inset);
+  border: var(--px-border) solid var(--border-light);
+  box-shadow: var(--shadow-hard);
+}
+
+.canvas-frame canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* 像素標籤徽章 */
+.pixel-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 1.2;
+  border: 2px solid var(--border-dark);
+  box-shadow: var(--shadow-hard-sm);
+  color: #14101b;
+  background-color: var(--border-light);
+}
+
+.badge--yellow { background-color: var(--accent-yellow); }
+.badge--red { background-color: var(--accent-red); color: #fff6f7; }
+.badge--teal { background-color: var(--accent-teal); color: #091d1b; }
+.badge--blue { background-color: var(--accent-blue); color: #f6f9ff; }
+.badge--purple { background-color: var(--accent-purple); color: #160c28; }
+
+/* 像素按鈕基底與實體按壓感 */
+.pixel-btn {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-main);
+  background-color: var(--surface-2);
+  border: var(--px-border) solid var(--border-light);
+  border-radius: var(--radius-none);
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.35),
+    var(--shadow-hard);
+  cursor: pointer;
+  transition: transform var(--step-fast), box-shadow var(--step-fast), background-color var(--step-fast);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    1px 1px 0 var(--border-dark);
+}
+
+.pixel-btn:focus-visible {
+  outline: 3px dashed var(--accent-yellow);
+  outline-offset: 3px;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent-yellow);
+  border-color: var(--border-dark);
+  color: #1a1405;
+  box-shadow:
+    inset 0 -4px 0 var(--accent-yellow-dark),
+    var(--shadow-hard);
+}
+
+.btn-secondary {
+  background-color: var(--accent-teal);
+  border-color: var(--border-dark);
+  color: #091b18;
+  box-shadow:
+    inset 0 -4px 0 var(--accent-teal-dark),
+    var(--shadow-hard);
+}
+
+.btn-ghost {
+  background-color: var(--surface-2);
+  border-color: var(--border-mid);
+  color: var(--text-main);
+}
+
+.btn-chip {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-width: 2px;
+  border-color: var(--border-mid);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.btn-chip[aria-pressed="true"] {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+/* 開關核取框 */
+.toggle-chip {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-mid);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.toggle-chip:hover {
+  border-color: var(--accent-yellow);
+}
+
+.toggle-chip input[type="checkbox"] {
+  accent-color: var(--accent-yellow);
+}
+
+/* HUD 數值徽章 */
+.hud-chip {
+  font-size: 14px;
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-mid);
+  color: var(--text-main);
+}
+
+.chip--level {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--accent-yellow);
+  border-color: var(--accent-yellow-dark);
+}
+
+.chip--danger {
+  color: var(--accent-red);
+  border-color: var(--accent-red-dark);
+}
+
+.chip--causal {
+  color: var(--accent-teal);
+  border-color: var(--accent-teal-dark);
+}
+
+/* 失速倒數條 */
+.hud-timer-label {
+  font-size: 13px;
+  color: var(--accent-yellow);
+}
+
+.hud-timer-track {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-light);
+}
+
+.hud-timer-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-yellow) 0px,
+    var(--accent-yellow) 10px,
+    #d6a322 10px,
+    #d6a322 14px
+  );
+  transition: width 100ms linear;
+}
+
+.hud-timer-wrap.is-danger .hud-timer-label {
+  color: var(--accent-red);
+}
+
+.hud-timer-wrap.is-danger .hud-timer-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-red) 0px,
+    var(--accent-red) 10px,
+    #b52532 10px,
+    #b52532 14px
+  );
+}
+
+/* 二選一按鈕皮膚 */
+.choice-btn--pull {
+  background-color: #2f1f2d;
+  border-color: var(--accent-red);
+  box-shadow:
+    inset 0 -5px 0 #1b1019,
+    var(--shadow-hard);
+}
+
+.choice-btn--stay {
+  background-color: #1c2c33;
+  border-color: var(--accent-teal);
+  box-shadow:
+    inset 0 -5px 0 #101b20,
+    var(--shadow-hard);
+}
+
+.choice-key {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.choice-btn--pull .choice-title {
+  color: #ffb8be;
+}
+
+.choice-btn--stay .choice-title {
+  color: #9ff2e8;
+}
+
+/* 資訊條（盲盒揭曉 / 因果連鎖） */
+.info-strip {
+  border: 2px solid var(--border-mid);
+  background-color: var(--surface-inset);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.strip--purple {
+  border-color: var(--accent-purple);
+  color: #e4d4ff;
+}
+
+.strip--teal {
+  border-color: var(--accent-teal);
+  color: #bff8f0;
+}
+
+.causal-note {
+  font-size: 13px;
+  color: var(--accent-teal);
+}
+
+/* 投票比例條 */
+.poll-box {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-mid);
+}
+
+.poll-bar {
+  background-color: #0b0912;
+  border: 2px solid var(--border-light);
+}
+
+.poll-fill--pull {
+  background-color: var(--accent-red);
+}
+
+.poll-fill--stay {
+  background-color: var(--accent-teal);
+}
+
+/* 道德傾向小徽章與四維光譜條 */
+.trait-chip {
+  font-size: 13px;
+  background-color: var(--surface-2);
+  border: 2px solid var(--border-mid);
+  color: var(--text-main);
+}
+
+.trait-bar-track {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-mid);
+}
+
+.trait-bar-fill[data-trait="utilitarian"] { background-color: var(--accent-yellow); }
+.trait-bar-fill[data-trait="deontologist"] { background-color: var(--accent-blue); }
+.trait-bar-fill[data-trait="empathy"] { background-color: var(--accent-teal); }
+.trait-bar-fill[data-trait="chaos"] { background-color: var(--accent-purple); }
+
+/* 結算時間軸 */
+.timeline-item {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-mid);
+}
+
+/* 錯誤提示與程式碼框 */
+.boot-error {
+  border-color: var(--accent-red);
+}
+
+.code-box {
+  background-color: #0b0912;
+  border: 2px solid var(--border-mid);
+  color: var(--accent-yellow);
+  font-family: monospace;
+}
+
+/* Toast 提示 */
+.toast {
+  background-color: var(--accent-yellow);
+  color: #141005;
+  border: 3px solid var(--border-dark);
+  box-shadow: var(--shadow-hard);
+}
+
+/* 結算圖片外框 */
+#share-canvas {
+  border: 3px solid var(--border-light);
+  box-shadow: var(--shadow-hard);
+  background-color: var(--surface-inset);
+}

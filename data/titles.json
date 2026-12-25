@@ -1,0 +1,101 @@
+[
+  {
+    "id": "saint",
+    "kicker": "END REPORT // RANK SSS",
+    "name": "歐皇附體的鐵路聖人",
+    "subtitle": "等等，你幾乎沒撞到人？！盲盒跟機率女神是不是欠你錢？哲學系教授當場退學去拜你為師。",
+    "accent": "#38b6a8",
+    "icon": "duck",
+    "rule": {
+      "maxDeaths": 12
+    }
+  },
+  {
+    "id": "disaster",
+    "kicker": "END REPORT // RANK F--",
+    "name": "熱力學認證的移動災難",
+    "subtitle": "你開的不是電車，是帶著鐵輪的消滅器。連大白鵝跟 AI 都把你的照片貼在辦公室當避邪物。",
+    "accent": "#e84855",
+    "icon": "skull",
+    "rule": {
+      "minDeaths": 60
+    }
+  },
+  {
+    "id": "lever_addict",
+    "kicker": "END REPORT // SPECIAL",
+    "name": "職業改道拉桿狂魔",
+    "subtitle": "20 題裡你拉到控制桿都發燙了。對你來說，道德難題的重點可能只是「有按鈕就要按」。",
+    "accent": "#f5c542",
+    "icon": "trolley",
+    "rule": {
+      "minPulled": 16
+    }
+  },
+  {
+    "id": "zen_observer",
+    "kicker": "END REPORT // SPECIAL",
+    "name": "佛系看戲鐵道長",
+    "subtitle": "控制桿連灰塵都沒被你碰掉。你用行動詮釋了「只要我不出手，一切都是別人的鍋」。",
+    "accent": "#5c8df6",
+    "icon": "ghost",
+    "rule": {
+      "maxPulled": 3
+    }
+  },
+  {
+    "id": "chaos_writer",
+    "kicker": "END REPORT // ARCHETYPE",
+    "name": "混沌軌跡的首席編劇",
+    "subtitle": "功利？原則？都不重要！你最在乎的是「這樣選等一下會不會比較好笑」，人生宛如大型盲盒現場。",
+    "accent": "#a875f8",
+    "icon": "box",
+    "rule": {
+      "dominantTrait": "chaos"
+    }
+  },
+  {
+    "id": "cold_utilitarian",
+    "kicker": "END REPORT // ARCHETYPE",
+    "name": "冷血精算會計司機",
+    "subtitle": "你的大腦內建試算表，每拉一次桿都在默默算損益平衡。效率極高，但聚餐的時候大家會偷看你的臉色。",
+    "accent": "#f5c542",
+    "icon": "gold",
+    "rule": {
+      "dominantTrait": "utilitarian"
+    }
+  },
+  {
+    "id": "rule_guardian",
+    "kicker": "END REPORT // ARCHETYPE",
+    "name": "法典成精的煞車觀測員",
+    "subtitle": "你不輕易打破規則，也不愛當亂推人的那隻手。就算車子真的失速，程序正義還是要照走！",
+    "accent": "#5c8df6",
+    "icon": "lawyer",
+    "rule": {
+      "dominantTrait": "deontologist"
+    }
+  },
+  {
+    "id": "soft_heart",
+    "kicker": "END REPORT // ARCHETYPE",
+    "name": "心軟到快碎掉的溫柔派",
+    "subtitle": "你明明不想傷害貓咪、鵝、朋友或硬碟，偏偏這破遊戲一直逼你選。去泡杯熱飲歇會兒吧！",
+    "accent": "#38b6a8",
+    "icon": "cat",
+    "rule": {
+      "dominantTrait": "empathy"
+    }
+  },
+  {
+    "id": "fallback",
+    "kicker": "END REPORT // SURVIVOR",
+    "name": "勉強及格的兼職電車長",
+    "subtitle": "你搖搖晃晃開完了全部 20 題，良心還剩大概半格電，足夠明天繼續通勤。",
+    "accent": "#f5c542",
+    "icon": "trolley",
+    "rule": {
+      "fallback": true
+    }
+  }
+]
