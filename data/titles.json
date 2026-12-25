@@ -29,8 +29,8 @@
     "accent": "#a875f8",
     "icon": "box",
     "rule": {
-      "minRollRate": 0.22,
-      "minRolls": 2
+      "minRollRate": 0.28,
+      "minRolls": 3
     }
   },
   {

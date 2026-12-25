@@ -138,7 +138,6 @@ export function resolveChoice(state, level, choiceKey, { timedOut = false, seqNu
   if (timedOut) {
     verdict = `超時失速！${verdict}`;
     commentary = `倒數歸零時你的手還僵在半空中，電車替你做了決定。${commentary}`;
-    traitDelta = mergeTraits(traitDelta, { chaos: 1 });
   }
 
   const existing = new Set(state.flags);

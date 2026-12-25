@@ -40,8 +40,7 @@
       "commentary": "你成功維持了「不是我推的」的清白紀錄，只是接下來要跟 5 組家屬解釋什麼叫做義務論。",
       "traits": {
         "utilitarian": -1,
-        "deontologist": 3,
-        "chaos": 1
+        "deontologist": 3
       }
     }
   },
@@ -66,8 +65,7 @@
       "verdict": "哲學家成為了哲學問題",
       "commentary": "他在最後一秒留下一句「等一下，這題我原本打算當期中考……」隨後就被歷史吞沒。後面某幾關可能會有冤親債主出現。",
       "traits": {
-        "utilitarian": 2,
-        "chaos": 1
+        "utilitarian": 2
       },
       "setFlags": [
         "hit_philosopher"
@@ -89,8 +87,7 @@
       "commentary": "教授拍拍灰塵對你比了個讚：「不錯喔，有尊重師道！」他決定繼續留在鐵路旁，之後還會回來看你。",
       "traits": {
         "deontologist": 2,
-        "empathy": -1,
-        "chaos": 1
+        "empathy": 1
       },
       "setFlags": [
         "saved_philosopher"
@@ -141,7 +138,7 @@
       "verdict": "你選擇相信資本的溫柔",
       "commentary": "富豪站起來拍拍西裝說：「年輕人很有眼光！等我開完董事會再連絡你。」希望他真的記得鋪氣墊。",
       "traits": {
-        "utilitarian": -1,
+        "deontologist": 2,
         "chaos": 2
       },
       "setFlags": [
@@ -171,8 +168,8 @@
       "verdict": "牠臨走前發出了長鳴召集令",
       "commentary": "你救下了劇透三人組，但遠方公園的草叢裡突然傳來一陣極度不祥的「嘎、嘎、嘎」。",
       "traits": {
-        "utilitarian": 1,
-        "deontologist": 1
+        "utilitarian": 2,
+        "deontologist": -1
       },
       "setFlags": [
         "hit_goose"
@@ -193,8 +190,8 @@
       "verdict": "恭喜解鎖隱藏勢力：鵝幫",
       "commentary": "大白鵝滿意地點點頭，叼走你掉在地上的悠遊卡並表示「算牠罩你」。希望牠的報恩方式別太激烈。",
       "traits": {
-        "empathy": 2,
-        "chaos": 2
+        "empathy": 3,
+        "chaos": 1
       },
       "setFlags": [
         "spared_goose"
@@ -236,8 +233,7 @@
             "commentary": "紙箱炸開後噴出兩百隻捏起來會啾啾叫的小鴨，連司機都忍不住笑了出來。賭贏就是這麼樸實無華。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 1,
-              "chaos": 1
+              "utilitarian": 1
             }
           },
           {
@@ -249,7 +245,7 @@
             "effect": "explosion",
             "traits": {
               "utilitarian": -1,
-              "chaos": 2
+              "chaos": 1
             }
           }
         ]
@@ -269,8 +265,8 @@
       "verdict": "穩健投資型電車長",
       "commentary": "雖然你沒敢開那個紙箱，但紙箱剛剛好像自己傳出了「還好沒拉」的微小喘氣聲。",
       "traits": {
-        "deontologist": 3,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "deontologist": 2
       }
     }
   },
@@ -317,8 +313,8 @@
       "verdict": "機器的世代悄然開啟",
       "commentary": "AI 閃爍兩下藍燈：「感謝你，人類。我以後會用統計學報答你的！」聽起來稍微有點毛毛的。",
       "traits": {
-        "chaos": 2,
-        "empathy": 1
+        "empathy": 3,
+        "chaos": 1
       },
       "setFlags": [
         "saved_ai"
@@ -348,7 +344,7 @@
       "commentary": "算術上你救了 5 個人，但網路上此刻有超過三千則留言正在討論你的道德座標。",
       "traits": {
         "utilitarian": 3,
-        "empathy": -2
+        "empathy": -1
       }
     },
     "stay": {
@@ -365,9 +361,8 @@
       "verdict": "貓咪完全沒發現自己被救了",
       "commentary": "橘貓甚至沒有回頭看你一眼，打個哈欠就翻身繼續睡。但老實說，你心裡好像一點也不後悔？",
       "traits": {
-        "empathy": 3,
-        "utilitarian": -2,
-        "chaos": 1
+        "utilitarian": -1,
+        "empathy": 4
       }
     }
   },
@@ -393,7 +388,7 @@
       "commentary": "你一臉平靜地按下了人生最爽的刪除鍵。救了 4 個人只是順便，刪掉黑歷史才是主業吧？",
       "traits": {
         "utilitarian": 2,
-        "deontologist": 1
+        "deontologist": -1
       }
     },
     "stay": {
@@ -410,8 +405,8 @@
       "verdict": "水仙花之戀獲得最高評價",
       "commentary": "複製人感動得跟你擊掌，並問你：「那明天的班表要不要跟我輪一半？」",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": 2,
+        "chaos": 2
       }
     }
   },
@@ -479,7 +474,7 @@
           "commentary": "哲學家在現實世界還是稍微吃機率。",
           "traits": {
             "empathy": 2,
-            "chaos": 2
+            "chaos": 1
           },
           "outcomeRoll": {
             "label": "哲學演講效果檢定",
@@ -492,7 +487,7 @@
                 "commentary": "教授一句「你確定你是真的在開電車，還是只是夢到自己在開電車？」讓整輛車原地定格。全員生還！",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
+                  "utilitarian": 1,
                   "empathy": 1
                 }
               },
@@ -504,7 +499,7 @@
                 "commentary": "「所謂絕對律令就是——」呼嚕聲淹沒了鳴笛。至少這場事故非常有學術氣息。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -524,8 +519,8 @@
           "verdict": "你傷了教授的玻璃心",
           "commentary": "教授默默把麥克風收進公事包：「好啦，知道大家期末都很累。」",
           "traits": {
-            "deontologist": 2,
-            "utilitarian": -1
+            "utilitarian": -1,
+            "deontologist": 2
           }
         }
       },
@@ -553,8 +548,7 @@
           "verdict": "助教提前跟教授會合了",
           "commentary": "教授的鬼魂非常欣慰：「至少下學期批考卷有人陪了。」",
           "traits": {
-            "utilitarian": 2,
-            "chaos": 1
+            "utilitarian": 2
           }
         },
         "stay": {
@@ -572,7 +566,7 @@
           "commentary": "你感覺背後涼涼的，原來是教授把這局的紀錄抄下來帶回地府當教材。",
           "traits": {
             "deontologist": 2,
-            "chaos": 1
+            "empathy": -1
           }
         }
       }
@@ -600,7 +594,8 @@
       "commentary": "你拯救了 3 位人類，也親手製造了一條瀰漫著九層塔與焦糖香味的哀傷軌道。減肥教練給你打滿分！",
       "traits": {
         "utilitarian": 2,
-        "empathy": 3
+        "deontologist": -1,
+        "empathy": 1
       }
     },
     "stay": {
@@ -617,8 +612,8 @@
       "verdict": "碳水化合物的勝利",
       "commentary": "你默默撿起那份完好無缺的雞排，覺得剛剛的轟隆聲似乎只是油鍋在滋滋作響。",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": -1,
+        "chaos": 3
       }
     }
   },
@@ -656,8 +651,7 @@
             "commentary": "全場瞬間變成全息投影，律師們驚呼：「這個 BUG 下次改版一定要修掉！」",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
-              "chaos": 1
+              "utilitarian": 1
             }
           },
           {
@@ -668,8 +662,8 @@
             "commentary": "按鈕彈出一行小字：「同意本按鈕即代表自願加倍體驗。」連旁邊吃便當的實習律師都被拖進去了。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2,
-              "deontologist": -1
+              "utilitarian": -1,
+              "chaos": 1
             }
           }
         ]
@@ -689,8 +683,7 @@
       "verdict": "免責條款無法免除物理撞擊",
       "commentary": "他們準備的 72 頁防禦合約最終連電車車頭的一層烤漆都沒擋下來。",
       "traits": {
-        "deontologist": 3,
-        "utilitarian": -1
+        "deontologist": 2
       }
     }
   },
@@ -733,8 +726,8 @@
       "verdict": "資料無價，友誼無解",
       "commentary": "你抱緊溫熱的硬碟，但總覺得這個「沒備份就不要動」的選擇好像有點太真實了。",
       "traits": {
-        "chaos": 1,
-        "deontologist": 2
+        "deontologist": 1,
+        "chaos": 2
       }
     }
   },
@@ -801,7 +794,8 @@
           "verdict": "鵝幫空戰檢定",
           "commentary": "永遠別低估一隻會飛的鳥類。",
           "traits": {
-            "chaos": 2
+            "empathy": 2,
+            "chaos": 1
           },
           "outcomeRoll": {
             "label": "大白鵝反應速度",
@@ -814,8 +808,8 @@
                 "commentary": "雖然禽類沒有大拇指，但牠拍翅膀的氣勢分明在說：「算你識相，欠條兩清！」",
                 "effect": "confetti",
                 "traits": {
-                  "empathy": 2,
-                  "utilitarian": 1
+                  "utilitarian": 1,
+                  "empathy": 2
                 }
               },
               {
@@ -826,7 +820,7 @@
                 "commentary": "牠們把電車當成巨型玩具追了兩百公尺，最後 3 個拿手機自拍的倒楣鬼遭殃。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 3
+                  "chaos": 1
                 }
               }
             ]
@@ -846,8 +840,8 @@
           "verdict": "鵝幫永遠是你的靠山",
           "commentary": "大白鵝在軌道邊開心地甩著屁股。這支直播的最後畫面應該很驚悚。",
           "traits": {
-            "empathy": 1,
-            "chaos": 2
+            "empathy": 3,
+            "chaos": 1
           }
         }
       },
@@ -889,7 +883,7 @@
           "verdict": "業力在軌道上高速奔馳",
           "commentary": "那群圍觀的鳥類彷彿在鼓掌，原來這就是大自然的因果律。",
           "traits": {
-            "chaos": 1,
+            "utilitarian": -1,
             "deontologist": 2
           }
         }
@@ -918,7 +912,7 @@
       "commentary": "本來還猶豫一下，結果看到他連免費版傳送都要排隊 90 秒，拉桿的手瞬間充滿力量。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -935,8 +929,8 @@
       "verdict": "未來人會罵你（但他們通勤變快了）",
       "commentary": "以後大家每天出門都要先點掉五個「領取傳送折價券」的 X 鍵，全部記在你帳上。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": -1
+        "deontologist": 1,
+        "chaos": 1
       }
     }
   },
@@ -974,8 +968,7 @@
             "commentary": "司機從駕駛窗探頭：「欸，這裡怎麼有一整堆沒刪乾淨的問號方塊？」",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 1,
-              "chaos": 2
+              "utilitarian": 1
             }
           },
           {
@@ -986,8 +979,8 @@
             "commentary": "兩位助教大喊「這根本是遞迴錯誤！」但電車已經聽不見了。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2,
-              "utilitarian": -1
+              "utilitarian": -1,
+              "chaos": 1
             }
           }
         ]
@@ -1007,8 +1000,8 @@
       "verdict": "這一題你倒是回答得很果斷",
       "commentary": "他們直到最後都沒給出標準答案，非常堅持學術原則。",
       "traits": {
-        "deontologist": 2,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "deontologist": 2
       }
     }
   },
@@ -1089,7 +1082,7 @@
                 "commentary": "AI：「人類，你看吧，不需要流血也能解決問題。順帶一提，我覺得『電車』應該叫『快點車』。」",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
+                  "utilitarian": 1,
                   "empathy": 1
                 }
               },
@@ -1101,7 +1094,7 @@
                 "commentary": "「放心，這比你的前幾題表現優雅多了！」你突然懷疑當初是不是不該救牠。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -1121,8 +1114,8 @@
           "verdict": "AI 淡淡顯示了一個嘆氣表情 `(-_-)`",
           "commentary": "連機器人都看不懂你寧可撞 4 個人也不願意給演算法一次機會。",
           "traits": {
-            "deontologist": 3,
-            "utilitarian": -2
+            "utilitarian": -1,
+            "deontologist": 3
           }
         }
       },
@@ -1146,8 +1139,8 @@
           "verdict": "專案進度正式無限期延後",
           "commentary": "沒人記得系統密碼是什麼了，恭喜整條鐵路進入純手動模式。",
           "traits": {
-            "chaos": 2,
-            "utilitarian": -1
+            "utilitarian": -1,
+            "chaos": 2
           }
         },
         "stay": {
@@ -1169,7 +1162,7 @@
           "commentary": "IT 部門含淚幫工讀生叫了救護車，並悄悄把報廢申請單遞給老闆簽名。",
           "traits": {
             "utilitarian": 2,
-            "deontologist": 2
+            "deontologist": 1
           }
         }
       }
@@ -1220,8 +1213,8 @@
             "commentary": "看來兩台車的品質一樣脆弱。你一舉刷新了單題最高撞擊紀錄。",
             "effect": "explosion",
             "traits": {
-              "chaos": 3,
-              "utilitarian": -2
+              "utilitarian": -1,
+              "chaos": 1
             }
           }
         ]
@@ -1241,8 +1234,8 @@
       "verdict": "構圖確實非常有張力",
       "commentary": "至少對面那輛藍車平安開走了。他們留下的最後一張照片一定會得獎。",
       "traits": {
-        "deontologist": 2,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "deontologist": 2
       }
     }
   },
@@ -1313,8 +1306,8 @@
           "verdict": "品質抽驗結果",
           "commentary": "老闆說「最高規格」的時候通常建議先看合約。",
           "traits": {
-            "chaos": 1,
-            "empathy": 2
+            "empathy": 1,
+            "chaos": 1
           },
           "outcomeRoll": {
             "label": "黃金氣墊防撞測試",
@@ -1327,7 +1320,7 @@
                 "commentary": "富豪感動拭淚：「我就說我這個人最講信用了！」全員安全降落在天鵝絨氣墊上。",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
+                  "utilitarian": 1,
                   "empathy": 1
                 }
               },
@@ -1339,7 +1332,7 @@
                 "commentary": "氣墊啵一聲破掉，露出一張寫著「本次體驗由廠商贊助」的收據。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -1359,8 +1352,8 @@
           "verdict": "你的不信任感比富豪更堅固",
           "commentary": "你寧願不碰氣墊，結果富豪在背後喊：「哎呀真的不是紙糊的啦！」",
           "traits": {
-            "deontologist": 2,
-            "utilitarian": -1
+            "utilitarian": -1,
+            "deontologist": 2
           }
         }
       },
@@ -1402,7 +1395,6 @@
           "verdict": "免費托特包真的很貴",
           "commentary": "兩位繼承人鬆了一口氣，立刻漲了明年的月票價格。",
           "traits": {
-            "chaos": 1,
             "deontologist": 2
           }
         }
@@ -1430,8 +1422,8 @@
       "verdict": "程式設計師流下了兩滴寬麵淚",
       "commentary": "你果斷犧牲了作者熬夜寫的梗，換取五位玩家的心理平靜。算了，至少還有最後一題。",
       "traits": {
-        "empathy": 3,
-        "utilitarian": 2
+        "utilitarian": 1,
+        "empathy": 3
       }
     },
     "stay": {
@@ -1448,8 +1440,8 @@
       "verdict": "第四面牆已經裂得像蜘蛛網",
       "commentary": "放心啦，他們只是被道德壓力壓扁了一點點，關掉分頁就滿血復活了。",
       "traits": {
-        "chaos": 2,
-        "deontologist": 2
+        "deontologist": 1,
+        "chaos": 2
       }
     }
   },
@@ -1487,8 +1479,8 @@
             "commentary": "電車在檢查站居然滑停了——然後下一秒又突然加速往前衝！",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
-              "empathy": 2
+              "utilitarian": 1,
+              "empathy": 1
             }
           },
           {
@@ -1499,7 +1491,7 @@
             "commentary": "評審席一片混亂，但下一秒廣播響起：「煞車還沒修好，請繼續執勤！」",
             "effect": "explosion",
             "traits": {
-              "chaos": 3
+              "chaos": 1
             }
           }
         ]
@@ -1523,8 +1515,8 @@
       "verdict": "暫時結案……但煞車依然沒修",
       "commentary": "暫時把鍋交給第一代品管組了……但煞車依然沒修，旅程繼續！",
       "traits": {
-        "deontologist": 4,
-        "utilitarian": 1
+        "utilitarian": -1,
+        "deontologist": 2
       }
     }
   },
@@ -1549,8 +1541,8 @@
       "verdict": "全班起立為你鼓掌",
       "commentary": "紙屑紛飛得像下雪一樣美。老師嘆了一口氣：「好啦，那今天先去打躲避球……下節再補考兩張。」",
       "traits": {
-        "empathy": 3,
-        "utilitarian": 2
+        "utilitarian": 1,
+        "empathy": 3
       }
     },
     "stay": {
@@ -1567,8 +1559,8 @@
       "verdict": "保健室阿姨表示見怪不怪",
       "commentary": "那三個人聽到「不考了」的瞬間跑得比體育老師還快，但電車還是比他們快一點。",
       "traits": {
-        "deontologist": 3,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "deontologist": 2
       }
     }
   },
@@ -1597,8 +1589,8 @@
       "verdict": "抄襲聯盟全員安全上壘",
       "commentary": "四個人跪下來把你當成再世恩人，但模範生默默在聯絡簿裡記下了這筆帳。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "chaos": 2
       },
       "setFlags": [
         "cheated_homework"
@@ -1619,8 +1611,8 @@
       "verdict": "誠實是最好的對策（除了對這 4 個人）",
       "commentary": "模範生深深對你鞠躬：「以後期中考前我幫你畫重點。」這筆長線投資好像蠻划算的。",
       "traits": {
-        "deontologist": 4,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "deontologist": 3
       },
       "setFlags": [
         "honest_homework"
@@ -1662,8 +1654,7 @@
             "commentary": "整排同學歡呼到像剛贏下總冠軍，連旁邊經過的工友都偷拿了一瓶。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
-              "chaos": 1
+              "utilitarian": 1
             }
           },
           {
@@ -1674,8 +1665,8 @@
             "commentary": "最氣的是飲料最後還是卡在裡面，只多掉出來一張發票明細。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2,
-              "utilitarian": -1
+              "utilitarian": -1,
+              "chaos": 1
             }
           }
         ]
@@ -1695,8 +1686,8 @@
       "verdict": "耳根瞬間清淨了",
       "commentary": "至少他們沒有機會補上一句「你看吧我就說撞不下來」。",
       "traits": {
-        "deontologist": 2,
-        "empathy": -1
+        "utilitarian": 1,
+        "deontologist": 2
       }
     }
   },
@@ -1726,7 +1717,7 @@
       "commentary": "系統顯示「遲交 3 秒，零分計算」，組長在螢幕前望著旋轉的小圈圈徹底石化。",
       "traits": {
         "utilitarian": 1,
-        "empathy": -2
+        "empathy": -1
       }
     },
     "stay": {
@@ -1743,8 +1734,8 @@
       "verdict": "這才是分組報告的公平正義",
       "commentary": "進度條在 23:59:58 成功跳出綠勾勾！你覺得那四個人的名字從封面消失好像也蠻合理的。",
       "traits": {
-        "empathy": 2,
-        "chaos": 2
+        "deontologist": 1,
+        "empathy": 3
       }
     }
   },
@@ -1791,8 +1782,7 @@
       "verdict": "你是全班最佛心的文具贊助商",
       "commentary": "那個同學感動地說：「謝啦！下次換我借你！」雖然你知道這個「下次」可能永遠不會來。",
       "traits": {
-        "empathy": 2,
-        "chaos": 1
+        "empathy": 3
       },
       "setFlags": [
         "lent_pen"
@@ -1839,8 +1829,8 @@
       "verdict": "你一定是那個設 15 個鬧鐘的人吧",
       "commentary": "五分鐘後，貪睡功能又準時響起「噹噹噹噹～」。",
       "traits": {
-        "chaos": 2,
-        "empathy": -2
+        "empathy": -1,
+        "chaos": 2
       }
     }
   },
@@ -1865,8 +1855,7 @@
       "verdict": "但那個負號還是沒改回來",
       "commentary": "老師倒下前用最後一口氣說：「計算過程對了，扣你 2 分當警惕。」",
       "traits": {
-        "utilitarian": 2,
-        "chaos": 1
+        "utilitarian": 2
       }
     },
     "stay": {
@@ -1883,8 +1872,8 @@
       "verdict": "社會公義偶爾也會以物理方式實現",
       "commentary": "其實他們昨天真的沒念——他們是前天跟大前天早就念完了。",
       "traits": {
-        "chaos": 2,
-        "empathy": 1
+        "deontologist": 1,
+        "chaos": 1
       }
     }
   },
@@ -1931,8 +1920,7 @@
       "verdict": "全校運動神經獲得大幅提升",
       "commentary": "體育老師吹了一聲響哨：「算你上道！運動會我罩你！」",
       "traits": {
-        "empathy": 2,
-        "chaos": 1
+        "empathy": 3
       },
       "setFlags": [
         "saved_pe_teacher"
@@ -1961,7 +1949,7 @@
       "verdict": "你保住了人命，但毀了尊嚴",
       "commentary": "十分鐘後，廁所隔間傳來一聲穿透整棟大樓的絕望呼喊：「外面有人可以幫我遞一下嗎……？」",
       "traits": {
-        "utilitarian": 2,
+        "utilitarian": 1,
         "empathy": 2
       }
     },
@@ -1979,8 +1967,8 @@
       "verdict": "留下一整捲乾淨的新紙，功德無量",
       "commentary": "其實這只是告訴大家：下一個進去的人真的非常需要這捲紙。",
       "traits": {
-        "chaos": 1,
-        "deontologist": 2
+        "deontologist": 2,
+        "chaos": 1
       }
     }
   },
@@ -2019,8 +2007,7 @@
             "commentary": "柴犬吐著舌頭歪頭殺，瞬間融化了全辦公室的鋼鐵防線。你連一頁都還沒寫！",
             "effect": "confetti",
             "traits": {
-              "empathy": 2,
-              "chaos": 1
+              "empathy": 1
             }
           },
           {
@@ -2031,8 +2018,7 @@
             "commentary": "老師扶了扶眼鏡：「這隻狗剛才還幫我算對了一題分數加減。」",
             "effect": "explosion",
             "traits": {
-              "chaos": 2,
-              "deontologist": -1
+              "chaos": 1
             }
           }
         ]
@@ -2052,8 +2038,8 @@
       "verdict": "社會對效率過高的人偶爾有點嫉妒",
       "commentary": "其實大家真正生氣的不是他們寫完，是他們還在封底貼了勵志貼紙。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "deontologist": 1
       }
     }
   },
@@ -2078,7 +2064,7 @@
       "verdict": "下午第二節集體陣亡",
       "commentary": "教授回頭發現全班齊刷刷倒下，感動地說：「看來大家都在深度思考這個積分。」",
       "traits": {
-        "utilitarian": 2,
+        "utilitarian": 1,
         "empathy": 2
       }
     },
@@ -2096,8 +2082,8 @@
       "verdict": "咖啡因濃度維持 100%",
       "commentary": "你喝下一口透心涼的冰美式，覺得剛才的世界好像真的變安靜了不少。",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": -1,
+        "chaos": 2
       }
     }
   },
@@ -2139,8 +2125,7 @@
       "verdict": "節能減碳大使頒發給你",
       "commentary": "冷氣開回 27 度送風模式，全班的心智年齡瞬間下降了 10 歲。",
       "traits": {
-        "deontologist": 2,
-        "chaos": 1
+        "deontologist": 2
       }
     }
   },
@@ -2165,7 +2150,7 @@
       "verdict": "人還活著，但奶油糊滿鐵軌",
       "commentary": "你可以拿湯匙刮軌道吃——嗯，還是算了吧。",
       "traits": {
-        "utilitarian": 2,
+        "utilitarian": 1,
         "empathy": 2
       }
     },
@@ -2183,8 +2168,8 @@
       "verdict": "蛋糕非常好吃，沒有一滴血",
       "commentary": "其實這只是告訴世人：永遠不要對拿著刀準備切蛋糕的人亂開年齡玩笑。",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": -1,
+        "chaos": 2
       }
     }
   },
@@ -2210,7 +2195,7 @@
       "commentary": "但你確實救下了三個只懂得自我中心的路人，恭喜？",
       "traits": {
         "utilitarian": 2,
-        "empathy": -2
+        "empathy": -1
       }
     },
     "stay": {
@@ -2227,8 +2212,7 @@
       "verdict": "貓咪對你輕輕喵了一聲",
       "commentary": "這 1 聲喵值不值 3 個人？倫理課老師已經放棄統計這題了。",
       "traits": {
-        "empathy": 3,
-        "chaos": 1
+        "empathy": 3
       }
     }
   },
@@ -2266,7 +2250,7 @@
             "commentary": "對面王牌選手跪在界線上懷疑人生，你完成了此生最高光的一次運動表現。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
+              "utilitarian": 1,
               "empathy": 1
             }
           },
@@ -2278,8 +2262,7 @@
             "commentary": "你的手明明有張開，只是球比較喜歡往你的鼻樑走。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2,
-              "utilitarian": -1
+              "chaos": 1
             }
           }
         ]
@@ -2299,8 +2282,7 @@
       "verdict": "至少眼鏡保住了",
       "commentary": "戰術性閃躲雖然救了自己，但團隊氣氛可能需要一點時間修復。",
       "traits": {
-        "deontologist": 2,
-        "utilitarian": -1
+        "deontologist": 2
       }
     }
   },
@@ -2326,7 +2308,7 @@
       "commentary": "你在門口搶到第一班公車的那一刻，感覺這輩子都圓滿了。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -2343,8 +2325,8 @@
       "verdict": "這題講完，老師又補了一句「順便講下一頁」",
       "commentary": "那 5 個學生終於明白，相對論裡的時間膨脹是真的存在的。",
       "traits": {
-        "deontologist": 3,
-        "chaos": 1
+        "utilitarian": -1,
+        "deontologist": 2
       }
     }
   },
@@ -2369,7 +2351,7 @@
       "verdict": "至少大家都不用爭了",
       "commentary": "爆炸的聲響驚動了整個客廳，現在滿地都是海苔粉。",
       "traits": {
-        "utilitarian": 2,
+        "utilitarian": 1,
         "empathy": 2
       }
     },
@@ -2387,8 +2369,8 @@
       "verdict": "氮氣與洋芋片的尊嚴獲得捍衛",
       "commentary": "留三片粉末還把袋子捲起來的人，確實該上一次哲學法庭。",
       "traits": {
-        "chaos": 1,
-        "deontologist": 2
+        "deontologist": 1,
+        "chaos": 2
       }
     }
   },
@@ -2459,7 +2441,7 @@
           "commentary": "朋友在期末成績面前，脆弱得像一張濕掉的影印紙。",
           "traits": {
             "utilitarian": 2,
-            "chaos": 1
+            "empathy": -1
           }
         },
         "stay": {
@@ -2476,8 +2458,8 @@
           "verdict": "友情分數滿分，平時成績零分",
           "commentary": "四個人並排站在教室外面吹風，畫面感人又悲涼。",
           "traits": {
-            "deontologist": 3,
-            "empathy": 1
+            "deontologist": 2,
+            "empathy": 2
           }
         }
       },
@@ -2502,7 +2484,7 @@
           "verdict": "猜題命中判定",
           "commentary": "這世上最可靠的往往是坐在第一排的那個人。",
           "traits": {
-            "utilitarian": 2,
+            "utilitarian": 1,
             "empathy": 2
           },
           "outcomeRoll": {
@@ -2516,7 +2498,7 @@
                 "commentary": "模範生淡淡扶了下眼鏡：「我就說這章節必考吧。」",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
+                  "utilitarian": 1,
                   "deontologist": 1
                 }
               },
@@ -2528,7 +2510,7 @@
                 "commentary": "全班翻開考卷的第一秒，整間教室集體傳出了一聲輕微的「哇勒」。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -2622,8 +2604,7 @@
           "verdict": "文具報恩判定",
           "commentary": "平常多做善事，考場就多一根筆。",
           "traits": {
-            "empathy": 3,
-            "chaos": 1
+            "empathy": 3
           },
           "outcomeRoll": {
             "label": "神秘原子筆品質",
@@ -2636,8 +2617,8 @@
                 "commentary": "交卷後他笑著說：「這支其實是你上禮拜借我的啦。」你一時間不知道該笑還是該哭。",
                 "effect": "confetti",
                 "traits": {
-                  "empathy": 2,
-                  "utilitarian": 1
+                  "utilitarian": 1,
+                  "empathy": 1
                 }
               },
               {
@@ -2648,7 +2629,7 @@
                 "commentary": "閱卷老師戴著老花眼鏡盯了整整十分鐘，最後默默寫下一句「很有藝術感」。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -2668,7 +2649,7 @@
           "verdict": "考場上的冷漠令人心寒",
           "commentary": "至少你最後用指甲刻出了一個還算看得懂的答案。",
           "traits": {
-            "chaos": 2,
+            "deontologist": 2,
             "empathy": -1
           }
         }
@@ -2711,8 +2692,8 @@
           "verdict": "為了 1 支筆付出代價太大了",
           "commentary": "至少下學期開始你會買整打黑筆放書包裡……吧。",
           "traits": {
-            "chaos": 2,
-            "empathy": -2
+            "empathy": -1,
+            "chaos": 2
           }
         }
       }
@@ -2781,8 +2762,7 @@
           "verdict": "筋肉煞車檢定",
           "commentary": "體育老師真的只有段考週比較虛弱而已。",
           "traits": {
-            "empathy": 3,
-            "utilitarian": 1
+            "empathy": 3
           },
           "outcomeRoll": {
             "label": "體育老師肉身煞車",
@@ -2795,8 +2775,8 @@
                 "commentary": "全校師生瘋狂尖叫：「老師超帥！」只是下週二記得要乖乖跑完 800 公尺。",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
-                  "empathy": 2
+                  "utilitarian": 1,
+                  "empathy": 1
                 }
               },
               {
@@ -2807,7 +2787,7 @@
                 "commentary": "老師灰頭土臉爬起來：「沒事……這算熱身……下一題繼續！」",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -2827,7 +2807,7 @@
           "verdict": "接力棒終於決定好了",
           "commentary": "不用吵誰跑最後一棒了，直接沒人跑了。準備進入職場科技地獄！",
           "traits": {
-            "chaos": 1,
+            "utilitarian": -1,
             "deontologist": 2
           }
         }
@@ -2903,7 +2883,7 @@
       "commentary": "人類發明的最高科技不是電腦，而是下班後的「已讀不回」。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 2
+        "empathy": 3
       }
     },
     "stay": {
@@ -2920,8 +2900,8 @@
       "verdict": "恭喜解鎖「週五深夜的辦公室燈火」",
       "commentary": "更慘的是，主管把檔案丟出來後自己 18:01 就準時打卡走了。",
       "traits": {
-        "deontologist": 3,
-        "chaos": 1
+        "utilitarian": -1,
+        "deontologist": 2
       }
     }
   },
@@ -2951,7 +2931,7 @@
       "commentary": "五位員工翻了個身繼續安穩入睡，甚至夢見了沒有通知紅點的世界。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -2969,7 +2949,7 @@
       "commentary": "隔天早上還得乖乖在群組底下回覆「收到，祝副理順心」。",
       "traits": {
         "deontologist": 2,
-        "chaos": 1
+        "empathy": -1
       }
     }
   },
@@ -2994,8 +2974,7 @@
       "verdict": "勇敢的人先享受 45 分鐘等待",
       "commentary": "螢幕瞬間變成深藍色：「正在進行更新 1%，請勿關閉電腦」。會議室陷入死寂。",
       "traits": {
-        "chaos": 2,
-        "deontologist": 1
+        "deontologist": 2
       },
       "setFlags": [
         "clicked_update"
@@ -3016,8 +2995,7 @@
       "verdict": "成功推遲了末日倒數",
       "commentary": "你把更新延後到「明天凌晨三點」，雖然知道電腦到時候一定會自己重開。",
       "traits": {
-        "utilitarian": 1,
-        "chaos": 1
+        "utilitarian": 2
       },
       "setFlags": [
         "skipped_update"
@@ -3047,7 +3025,7 @@
       "commentary": "不過明天網站就被盜刷，好像又有另一場電車難題要來了。",
       "traits": {
         "utilitarian": 2,
-        "chaos": 1
+        "empathy": 1
       }
     },
     "stay": {
@@ -3068,8 +3046,7 @@
       "verdict": "帳號鎖定 24 小時！",
       "commentary": "你試著點「忘記密碼」，結果新密碼還是顯示「不能與舊密碼相同」。",
       "traits": {
-        "deontologist": 3,
-        "empathy": -1
+        "deontologist": 2
       }
     }
   },
@@ -3095,7 +3072,7 @@
       "commentary": "其實這整個世界裡，最常被驗證碼懷疑不是人類的，永遠都是真正的人類。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -3112,8 +3089,7 @@
       "verdict": "演唱會門票已完售",
       "commentary": "系統非常貼心地跳出：「驗證超時，請重新整理頁面。」",
       "traits": {
-        "deontologist": 2,
-        "chaos": 1
+        "deontologist": 2
       }
     }
   },
@@ -3151,7 +3127,7 @@
             "commentary": "你冷靜地調大兩格音量，還順手救了旁邊兩個差點被嚇到的人。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2
+              "utilitarian": 1
             }
           },
           {
@@ -3162,7 +3138,7 @@
             "commentary": "你拼命按電源鍵結果不小心按成音量加大鍵，這段記憶預計保存 30 年。",
             "effect": "explosion",
             "traits": {
-              "chaos": 3
+              "chaos": 1
             }
           }
         ]
@@ -3182,7 +3158,7 @@
       "verdict": "安全但寂寞的通勤路",
       "commentary": "沒了音樂只好聽車輪跟鐵軌的摩擦聲，意外地蠻像 8-bit 音效。",
       "traits": {
-        "deontologist": 3
+        "deontologist": 2
       }
     }
   },
@@ -3207,8 +3183,8 @@
       "verdict": "你成功把 165 反詐專線的警鈴拉響了",
       "commentary": "詐騙集團的伺服器記住了這個超好騙的 IP，等等還會再聯絡你。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "chaos": 3
       },
       "setFlags": [
         "trusted_scam"
@@ -3233,8 +3209,8 @@
       "verdict": "165 反詐騙勳章頒發！",
       "commentary": "雖然這題比較少見，但大家都覺得反詐專員幹得太漂亮了！",
       "traits": {
-        "deontologist": 3,
-        "empathy": 2
+        "deontologist": 2,
+        "empathy": 3
       },
       "setFlags": [
         "reported_scam"
@@ -3264,7 +3240,7 @@
       "commentary": "它吐出了最後半張被折成波浪狀的碳粉紙，隨後安詳地結束了生命。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 3
+        "empathy": 2
       }
     },
     "stay": {
@@ -3281,8 +3257,8 @@
       "verdict": "森林感謝你的果斷",
       "commentary": "從明天起全公司強制無紙化辦公，影印紙支出下降了 95%。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": 1
+        "deontologist": 2,
+        "chaos": 1
       }
     }
   },
@@ -3325,8 +3301,8 @@
       "verdict": "歡迎來到高壓水槍宇宙",
       "commentary": "老實說，看著發霉的草坪被沖乾淨確實莫名療癒……",
       "traits": {
-        "chaos": 2,
-        "utilitarian": -1
+        "deontologist": 1,
+        "chaos": 2
       }
     }
   },
@@ -3351,8 +3327,8 @@
       "verdict": "整條街同時發出一聲崩潰哀號",
       "commentary": "那位玩家摔滑鼠的聲音，連兩條街外都聽得一清二楚。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "chaos": 2
       },
       "setFlags": [
         "hit_wifi"
@@ -3373,9 +3349,8 @@
       "verdict": "Ping 值瞬間掉回 9ms！",
       "commentary": "分享器的燈號穩穩閃爍著幸福的綠光。順便建議記得改一下路由器密碼。",
       "traits": {
-        "empathy": 1,
-        "utilitarian": -1,
-        "chaos": 1
+        "deontologist": 1,
+        "empathy": 2
       },
       "setFlags": [
         "saved_wifi"
@@ -3417,8 +3392,7 @@
             "commentary": "你得意地把線舉到友人面前晃了晃：「看吧，多買就是多賺！」",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
-              "chaos": 1
+              "utilitarian": 1
             }
           },
           {
@@ -3429,8 +3403,7 @@
             "commentary": "它只要輕輕一碰就會發出穿透靈魂的「咯——」，最後只好丟進床底最深處。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2,
-              "utilitarian": -1
+              "chaos": 1
             }
           }
         ]
@@ -3450,8 +3423,8 @@
       "verdict": "理性消費獲得小幅勝利",
       "commentary": "雖然沒拿到神祕小物，但你的櫃子成功少塞了一件沒用的東西。",
       "traits": {
-        "deontologist": 3,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "deontologist": 2
       }
     }
   },
@@ -3477,7 +3450,7 @@
       "commentary": "人類花了好幾千年爬上食物鏈頂端，不是為了被一台家電管宵夜的。",
       "traits": {
         "utilitarian": 2,
-        "chaos": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -3494,7 +3467,7 @@
       "verdict": "明天早上體重計會感謝你",
       "commentary": "不過半夜真的會餓到睡不著啊，那三個人最後決定喝白開水喝到飽。",
       "traits": {
-        "deontologist": 3,
+        "deontologist": 2,
         "empathy": -1
       }
     }
@@ -3525,7 +3498,7 @@
       "commentary": "其實不管回「好」、「好喔」還是「好～」，對方根本沒想那麼多。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -3542,8 +3515,8 @@
       "verdict": "訊息送來了：「嗯」",
       "commentary": "等待了 12 分鐘換來一個字，這比電車失速還令人窒息。",
       "traits": {
-        "chaos": 1,
-        "deontologist": 2
+        "deontologist": 2,
+        "empathy": -1
       }
     }
   },
@@ -3636,7 +3609,7 @@
                 "commentary": "原本帥氣的科技風簡報一秒變回 2003 年的里民大會公告。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -3656,7 +3629,7 @@
           "verdict": "你用純演技撐完 15 分鐘",
           "commentary": "講到折線圖時你還自己在空中畫了一條「往上噴」的曲線。",
           "traits": {
-            "chaos": 2
+            "deontologist": 2
           }
         }
       },
@@ -3681,7 +3654,7 @@
           "commentary": "你一臉專業地拔插線材：「咦這條線接觸不良喔，我先跟各位用講的。」完美過關。",
           "traits": {
             "utilitarian": 2,
-            "chaos": 2
+            "chaos": 1
           }
         },
         "stay": {
@@ -3698,8 +3671,8 @@
           "verdict": "誠實的代價是漫長的沉默",
           "commentary": "會議室冷場到連空調運轉聲都顯得震耳欲聾。",
           "traits": {
-            "deontologist": 4,
-            "utilitarian": -1
+            "utilitarian": -1,
+            "deontologist": 3
           }
         }
       }
@@ -3748,8 +3721,8 @@
       "verdict": "謝謝您對平台營收的默默貢獻",
       "commentary": "反正下個月帳單寄來的時候，你又會想說「下禮拜記得取消」……然後又忘了。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": -2
+        "deontologist": 1,
+        "chaos": 1
       }
     }
   },
@@ -3775,7 +3748,7 @@
       "commentary": "雖然回會議後要解釋為什麼中華電信突然炸了，但至少沒人看見那個聊天視窗。",
       "traits": {
         "utilitarian": 2,
-        "chaos": 1
+        "empathy": 2
       }
     },
     "stay": {
@@ -3793,7 +3766,7 @@
       "commentary": "那個「哈哈哈好笑嗎」的截圖已經默默在三個小群組裡流傳了。",
       "traits": {
         "deontologist": 2,
-        "chaos": 2
+        "chaos": 1
       }
     }
   },
@@ -3835,7 +3808,7 @@
       "verdict": "原來真的是銀行",
       "commentary": "好險沒有直接罵對方。",
       "traits": {
-        "empathy": 1
+        "empathy": 2
       }
     },
     "variants": [
@@ -3859,8 +3832,8 @@
           "verdict": "橘貓成為本屆反詐大使！（0 傷亡）",
           "commentary": "牠踩完掛斷鍵還順便刪除了那個簡訊App，智慧程度超越半個辦公室。",
           "traits": {
-            "empathy": 3,
-            "utilitarian": 2
+            "utilitarian": 1,
+            "empathy": 3
           }
         },
         "stay": {
@@ -3877,8 +3850,8 @@
           "verdict": "165 警員決定直接來你家門口駐點",
           "commentary": "詐騙組長掛電話後感動拭淚：「好久沒遇到這麼配合的客人了。」",
           "traits": {
-            "chaos": 2,
-            "utilitarian": -2
+            "utilitarian": -1,
+            "chaos": 3
           }
         }
       },
@@ -3903,7 +3876,7 @@
           "commentary": "全國民眾今天的手機同時安靜了三小時，每個人都感覺世界變美好了。",
           "traits": {
             "utilitarian": 3,
-            "empathy": 3
+            "empathy": 2
           }
         },
         "stay": {
@@ -3924,8 +3897,8 @@
           "verdict": "執法稍微過當了一點",
           "commentary": "不過警察還是幫你記了一支嘉獎（然後叫你下次別開電車進機房）。",
           "traits": {
-            "chaos": 1,
-            "deontologist": 2
+            "deontologist": 2,
+            "chaos": 1
           }
         }
       }
@@ -4011,8 +3984,8 @@
           "verdict": "他們死得很有文學堅持",
           "commentary": "AI 傷心地把雲端字體全部改成了新細明體作為報復。",
           "traits": {
-            "chaos": 2,
-            "empathy": -1
+            "empathy": -1,
+            "chaos": 2
           }
         }
       },
@@ -4036,8 +4009,8 @@
           "verdict": "勞基法照亮了辦公室（0 傷亡）",
           "commentary": "實習生含淚握住你的手：「謝謝你……我終於不用半夜假裝自己是聊天機器人了。」",
           "traits": {
-            "empathy": 4,
-            "utilitarian": 1
+            "utilitarian": 1,
+            "empathy": 3
           }
         },
         "stay": {
@@ -4054,8 +4027,8 @@
           "verdict": "紙箱裡傳來一聲解脫的嘆息",
           "commentary": "終於沒人要求他「做成五彩斑斕的黑」了。",
           "traits": {
-            "chaos": 2,
-            "utilitarian": 1
+            "empathy": -1,
+            "chaos": 2
           }
         }
       }
@@ -4124,8 +4097,7 @@
           "verdict": "流量負載測試",
           "commentary": "分享熱點的人永遠閃耀著聖光。",
           "traits": {
-            "empathy": 3,
-            "utilitarian": 1
+            "empathy": 3
           },
           "outcomeRoll": {
             "label": "分享器負載極限",
@@ -4138,8 +4110,8 @@
                 "commentary": "鄰居們把你供奉成街區守護神，還幫你湊了半年網路費。",
                 "effect": "confetti",
                 "traits": {
-                  "empathy": 2,
-                  "utilitarian": 2
+                  "utilitarian": 1,
+                  "empathy": 2
                 }
               },
               {
@@ -4150,7 +4122,7 @@
                 "commentary": "提醒大家：開熱點時千萬別順便讓旁邊的人下載 4K 影片。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -4170,8 +4142,8 @@
           "verdict": "網速 300Mbps，良心 0kbps",
           "commentary": "你改掉了熱點名稱叫做「想連自己買吃到飽」，相當狠心。",
           "traits": {
-            "chaos": 2,
-            "empathy": -2
+            "deontologist": 1,
+            "empathy": -1
           }
         }
       },
@@ -4196,7 +4168,7 @@
           "commentary": "至少那三個年輕人成功發現原來自己媽媽煮的湯蠻好喝的。",
           "traits": {
             "utilitarian": 2,
-            "empathy": 2
+            "empathy": 1
           }
         },
         "stay": {
@@ -4241,7 +4213,7 @@
       "commentary": "機房風扇終於停下來了，全公司同時鬆了一口氣！",
       "traits": {
         "utilitarian": 2,
-        "empathy": 3
+        "empathy": 2
       }
     },
     "stay": {
@@ -4262,7 +4234,8 @@
       "verdict": "信箱膨脹成了數位黑洞",
       "commentary": "沒有人再打開收件匣了，公司正式邁入心電感應時代。",
       "traits": {
-        "chaos": 2
+        "deontologist": 1,
+        "chaos": 1
       }
     }
   },
@@ -4288,7 +4261,7 @@
       "commentary": "黏答答的地板很快招來了一隊非常有組織的螞蟻大軍。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 2
+        "empathy": 1
       }
     },
     "stay": {
@@ -4305,8 +4278,8 @@
       "verdict": "飲料界終於恢復了糖度包容性",
       "commentary": "順帶一提，無糖鮮奶茶真的很有茶香啦，別再歧視它了。",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": -1,
+        "chaos": 2
       }
     }
   },
@@ -4332,7 +4305,7 @@
       "commentary": "小綠人捂著觸角坐回飛碟，留下了一句極度不祥的星際差評。",
       "traits": {
         "utilitarian": 1,
-        "empathy": -2
+        "empathy": -1
       },
       "setFlags": [
         "zapped_alien"
@@ -4353,8 +4326,7 @@
       "verdict": "你成為了銀河系級觀光大使！",
       "commentary": "外星人開心到送了你一張折價券，說下次宇宙艦隊路過地球會優先罩你。",
       "traits": {
-        "empathy": 2,
-        "chaos": 2
+        "empathy": 4
       },
       "setFlags": [
         "befriended_alien"
@@ -4439,7 +4411,6 @@
             "commentary": "你抱著那隻成本 310 元的玩偶露出了價值三千元的笑容。",
             "effect": "confetti",
             "traits": {
-              "chaos": 2,
               "utilitarian": 1
             }
           },
@@ -4451,8 +4422,7 @@
             "commentary": "旁邊的路人剛要說「早叫你不要投了」，你就默默轉過身走了。",
             "effect": "explosion",
             "traits": {
-              "chaos": 3,
-              "utilitarian": -1
+              "chaos": 1
             }
           }
         ]
@@ -4520,8 +4490,8 @@
       "verdict": "恭喜成為侏羅紀公園共同創辦人",
       "commentary": "小暴龍蹭了蹭你的手臂，看起來以後會長成一隻超級忠誠的大傢伙。",
       "traits": {
-        "empathy": 2,
-        "chaos": 2
+        "empathy": 3,
+        "chaos": 1
       },
       "setFlags": [
         "kept_dino"
@@ -4550,8 +4520,8 @@
       "verdict": "歐洲外交關係成功挽回（0 傷亡）",
       "commentary": "遠方傳來了一聲欣慰的「Mamma Mia!」，義大利駐台代表送了你一盒正統瑪格麗特。",
       "traits": {
-        "deontologist": 2,
-        "utilitarian": 2
+        "utilitarian": 2,
+        "deontologist": 2
       }
     },
     "stay": {
@@ -4594,7 +4564,7 @@
       "commentary": "這大概是全題庫裡投票比例最一邊倒的一題，沒有人會同情半夜兩點嗡嗡叫的蚊子。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 3
+        "empathy": 2
       }
     },
     "stay": {
@@ -4611,8 +4581,8 @@
       "verdict": "這就是傳說中的慈悲為懷嗎？",
       "commentary": "連蚊子本人都有點愣住：「欸他怎麼沒拍我？那我再繞他右耳飛兩圈好了。」",
       "traits": {
-        "chaos": 2,
-        "empathy": -2
+        "empathy": -1,
+        "chaos": 2
       }
     }
   },
@@ -4650,8 +4620,7 @@
             "commentary": "順便還在黑洞角落找回了三支失蹤兩年的原子筆。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
-              "chaos": 1
+              "utilitarian": 1
             }
           },
           {
@@ -4662,7 +4631,7 @@
             "commentary": "而且剛才丟進去的那件白襯衫，出來不知為何變成了粉紅色。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2
+              "chaos": 1
             }
           }
         ]
@@ -4682,8 +4651,8 @@
       "verdict": "對稱強迫症患者表示很安慰",
       "commentary": "其實穿不同色只要不講，大部分的人根本不會發現。",
       "traits": {
-        "deontologist": 2,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "deontologist": 2
       }
     }
   },
@@ -4709,7 +4678,7 @@
       "commentary": "反香菜陣營歡聲雷動，但你身後傳來了一群香菜信徒的低吼。",
       "traits": {
         "utilitarian": 2,
-        "chaos": 1
+        "deontologist": 1
       },
       "setFlags": [
         "banned_cilantro"
@@ -4730,8 +4699,8 @@
       "verdict": "香菜教宗感淚：下次免費幫你加雙份！",
       "commentary": "其實香菜會不會像肥皂，好像真的是基因決定的，但大家還是吵得很開心。",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": -1,
+        "chaos": 2
       },
       "setFlags": [
         "sided_cilantro"
@@ -4808,7 +4777,7 @@
       "commentary": "終於不會看完第一行字，眼睛就自動對焦到桌角的灰塵了。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 3
+        "empathy": 2
       }
     },
     "stay": {
@@ -4825,8 +4794,8 @@
       "verdict": "至少他們昨晚睡得非常香甜",
       "commentary": "如果能用睡眠品質來換算學期成績，他們應該都全班第一。",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "deontologist": 1,
+        "chaos": 2
       }
     }
   },
@@ -4864,7 +4833,7 @@
             "commentary": "燈神比個 OK 手勢：「順便幫你把前面的紅燈全改綠了。」",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
+              "utilitarian": 1,
               "empathy": 1
             }
           },
@@ -4876,7 +4845,7 @@
             "commentary": "「哎呀抱歉抱歉，剛剛風太大沒聽清楚！」電車已經飛過兩個月台了。",
             "effect": "explosion",
             "traits": {
-              "chaos": 3
+              "chaos": 1
             }
           }
         ]
@@ -4896,7 +4865,7 @@
       "verdict": "不信任文字遊戲也是種智慧",
       "commentary": "燈神尷尬地縮回神燈裡，小聲說了句「現在人都好難伺候喔」。",
       "traits": {
-        "deontologist": 3
+        "deontologist": 2
       }
     }
   },
@@ -4922,7 +4891,7 @@
       "commentary": "阿姨擦著櫃台淡定喊了一聲：「帥哥，你的好囉！」（其實還沒做。）",
       "traits": {
         "utilitarian": 2,
-        "empathy": 2
+        "empathy": 1
       }
     },
     "stay": {
@@ -4939,7 +4908,8 @@
       "verdict": "冰奶茶的正主終於獲得平反",
       "commentary": "順便提醒一句：早餐店阿姨叫你「帥哥美女」只是禮貌，千萬別真的太驕傲。",
       "traits": {
-        "chaos": 2
+        "deontologist": 1,
+        "chaos": 1
       }
     }
   },
@@ -4982,8 +4952,7 @@
       "verdict": "樹懶露出了長達三分鐘的溫柔微笑",
       "commentary": "「感⋯⋯謝⋯⋯你⋯⋯的⋯⋯耐⋯⋯心⋯⋯。」這句話一直講到下一站才結束。",
       "traits": {
-        "empathy": 3,
-        "chaos": 1
+        "empathy": 3
       }
     }
   },
@@ -5008,8 +4977,8 @@
       "verdict": "地板保持了完美反光（0 傷亡）",
       "commentary": "阿伯感動地點點頭：「未來世界的地板終於有救了！」",
       "traits": {
-        "empathy": 3,
-        "utilitarian": 2
+        "utilitarian": 1,
+        "empathy": 3
       }
     },
     "stay": {
@@ -5026,8 +4995,8 @@
       "verdict": "阿伯氣到想把他們也拖進水桶裡",
       "commentary": "全世界最恐怖的眼神，就是清潔阿伯盯著剛拖完地就踩進來的人。",
       "traits": {
-        "chaos": 1,
-        "deontologist": 2
+        "deontologist": 2,
+        "empathy": -1
       }
     }
   },
@@ -5094,7 +5063,7 @@
           "verdict": "鵝皇忠誠度檢定",
           "commentary": "誰說救一隻鳥沒有用？關鍵時刻牠能直接改寫劇情。",
           "traits": {
-            "empathy": 4,
+            "empathy": 3,
             "chaos": 1
           },
           "outcomeRoll": {
@@ -5108,8 +5077,8 @@
                 "commentary": "裡面居然還多加值了五百塊。鵝皇昂首闊步：「欠你的兩清啦，嘎！」",
                 "effect": "confetti",
                 "traits": {
-                  "empathy": 3,
-                  "utilitarian": 2
+                  "utilitarian": 1,
+                  "empathy": 2
                 }
               },
               {
@@ -5120,7 +5089,7 @@
                 "commentary": "至少整輛車洗得超乾淨。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -5140,7 +5109,7 @@
           "verdict": "鵝皇露出了一抹滿意的微笑",
           "commentary": "歷史課本記載：從這天起，沒有人敢在公園挑釁大白鵝了。",
           "traits": {
-            "chaos": 2,
+            "deontologist": 1,
             "empathy": -1
           }
         }
@@ -5166,7 +5135,7 @@
           "commentary": "從此以後連麻雀看到你都會改繞路飛。",
           "traits": {
             "utilitarian": 2,
-            "empathy": -2
+            "empathy": -1
           }
         },
         "stay": {
@@ -5183,8 +5152,8 @@
           "verdict": "冤有頭債有主，恩怨一筆勾銷",
           "commentary": "鵝群冷冷地盯了你三秒，終於默默讓開了一條路。",
           "traits": {
-            "chaos": 1,
-            "deontologist": 2
+            "deontologist": 2,
+            "chaos": 1
           }
         }
       }
@@ -5253,8 +5222,8 @@
           "commentary": "牠輕輕把電車放回鐵軌，還像大狗一樣搖尾巴討摸。全員得救！",
           "effect": "confetti",
           "traits": {
-            "empathy": 4,
-            "utilitarian": 2
+            "utilitarian": 1,
+            "empathy": 4
           }
         },
         "stay": {
@@ -5271,8 +5240,8 @@
           "verdict": "暴龍露出了非常委屈的表情",
           "commentary": "牠明明只是想幫個忙，你卻傷了牠脆弱的史前少女心。",
           "traits": {
-            "chaos": 2,
-            "empathy": -2
+            "deontologist": 1,
+            "empathy": -1
           }
         }
       },
@@ -5383,7 +5352,7 @@
           "commentary": "連原本喜歡香菜的人都覺得「拿來泡澡真的有點太過頭了」。",
           "traits": {
             "utilitarian": 2,
-            "empathy": 3
+            "empathy": 2
           }
         },
         "stay": {
@@ -5400,7 +5369,7 @@
           "verdict": "香菜教宗感動到封你為大護法",
           "commentary": "這座城市未來十年都被淡淡的香菜香氣溫柔籠罩著。",
           "traits": {
-            "chaos": 2
+            "chaos": 3
           }
         }
       },
@@ -5442,8 +5411,8 @@
           "verdict": "阿嬤成功成為台灣版地下教母",
           "commentary": "其實管什麼香菜不香菜，加點辣跟蒜泥比較實在啦。",
           "traits": {
-            "chaos": 2,
-            "empathy": 1
+            "empathy": 2,
+            "chaos": 1
           }
         }
       }
@@ -5512,8 +5481,8 @@
           "verdict": "銀河級科技輔助檢定",
           "commentary": "好人跟夜市小吃果然是地球最棒的防禦武器。",
           "traits": {
-            "empathy": 3,
-            "utilitarian": 2
+            "utilitarian": 1,
+            "empathy": 3
           },
           "outcomeRoll": {
             "label": "外星牽引光束校準",
@@ -5526,8 +5495,8 @@
                 "commentary": "小綠人從視窗揮手：「下次幫我們多買兩份大辣加泡菜！」",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
-                  "empathy": 2
+                  "utilitarian": 1,
+                  "empathy": 1
                 }
               },
               {
@@ -5538,7 +5507,7 @@
                 "commentary": "至少地球的捷運突然變安靜了。",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 2
+                  "chaos": 1
                 }
               }
             ]
@@ -5558,8 +5527,8 @@
           "verdict": "外星人傷心地關掉光束飛走了",
           "commentary": "虧人家特地從八百光年外開飛碟來報恩耶。",
           "traits": {
-            "chaos": 1,
-            "deontologist": 2
+            "deontologist": 2,
+            "empathy": -1
           }
         }
       },
@@ -5583,7 +5552,7 @@
           "verdict": "美食外交大獲全勝！（0 傷亡）",
           "commentary": "外星艦長咬了一口雞排當場把負評改成五星，還順便撤回了軌道雷射。",
           "traits": {
-            "utilitarian": 3,
+            "utilitarian": 2,
             "empathy": 2
           }
         },
@@ -5601,8 +5570,8 @@
           "verdict": "地球差點因為一份臭豆腐捲入星際大戰",
           "commentary": "還好外星艦長突然發現隔壁月球比較好玩，拍拍屁股就走了。",
           "traits": {
-            "chaos": 2,
-            "deontologist": 2
+            "deontologist": 2,
+            "chaos": 1
           }
         }
       }
@@ -5629,8 +5598,8 @@
       "verdict": "平行宇宙穿越成功（0 傷亡）",
       "commentary": "臨演們鬆了口氣：「好啦好啦，我們再陪你把這趟旅程演完！」",
       "traits": {
-        "chaos": 1,
-        "empathy": 3
+        "empathy": 2,
+        "chaos": 1
       }
     },
     "stay": {
@@ -5647,6 +5616,7 @@
       "verdict": "勞資糾紛預計會在結算報告一起算",
       "commentary": "繫好安全帶繼續開吧（雖然這台車也沒有安全帶）。",
       "traits": {
+        "empathy": -1,
         "chaos": 2
       }
     }
@@ -5672,8 +5642,8 @@
       "verdict": "誰需要那種看了就令人焦慮的模範生啊",
       "commentary": "鏡子碎掉的那一刻，你覺得現在這個會開電車亂撞的自己好像比較有趣。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "chaos": 2
       }
     },
     "stay": {
@@ -5690,8 +5660,7 @@
       "verdict": "平行宇宙的你剛剛又多背了 50 個單字",
       "commentary": "算了，開心玩遊戲本身也是很重要的精神健康投資啦。",
       "traits": {
-        "deontologist": 3,
-        "empathy": -1
+        "deontologist": 2
       }
     }
   },
@@ -5716,8 +5685,7 @@
       "verdict": "波函數塌縮完成！",
       "commentary": "在打開的那一微秒，宇宙分裂成了天堂與地獄。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": 1
+        "chaos": 2
       },
       "outcomeRoll": {
         "label": "薛丁格成績單觀測",
@@ -5730,7 +5698,7 @@
             "commentary": "那多出來的 0.5 分簡直比黃金還閃耀，全員起立歡呼！",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
+              "utilitarian": 1,
               "empathy": 1
             }
           },
@@ -5742,7 +5710,7 @@
             "commentary": "你盯著那個紅字發呆，開始回憶起當初把 C 改成 B 的那一秒。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2
+              "chaos": 1
             }
           }
         ]
@@ -5762,8 +5730,7 @@
       "verdict": "你成功延長了疊加態 24 小時",
       "commentary": "直到補考通知簡訊響起之前，你都是快樂的。",
       "traits": {
-        "deontologist": 2,
-        "chaos": 1
+        "deontologist": 2
       }
     }
   },
@@ -5839,8 +5806,8 @@
       "verdict": "等等！你把作者撞飛誰寫後續彩蛋？！",
       "commentary": "鍵盤砸在臉上多打了三行 `asdfjkl;`。後面某關可能會出現一點小報復喔。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "chaos": 2
       },
       "setFlags": [
         "hit_author"
@@ -5861,8 +5828,7 @@
       "verdict": "作者含淚塞給你一張免死金牌",
       "commentary": "「謝謝你理解寫題庫的辛苦……等後續遇到我，給你一點歐皇優待！」",
       "traits": {
-        "empathy": 3,
-        "chaos": 1
+        "empathy": 3
       },
       "setFlags": [
         "saved_author"
@@ -5891,8 +5857,8 @@
       "verdict": "你還是留住了拖延症",
       "commentary": "看電影舒服多了，只是回家後依然忍不住滑手機滑到凌晨兩點。",
       "traits": {
-        "chaos": 2,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "chaos": 2
       }
     },
     "stay": {
@@ -5910,7 +5876,7 @@
       "commentary": "雖然我們都知道，大概三天後拖延症又會自己重新連線復活。",
       "traits": {
         "utilitarian": 2,
-        "deontologist": 3
+        "deontologist": 2
       }
     }
   },
@@ -5954,7 +5920,7 @@
       "commentary": "好啦，作者沒那麼狠心真的幫你清空 `localStorage`，但你真的很愛貓耶。",
       "traits": {
         "empathy": 3,
-        "chaos": 2
+        "chaos": 1
       }
     }
   },
@@ -5979,7 +5945,7 @@
       "verdict": "電話一秒接通！（0 傷亡）",
       "commentary": "如果現實世界的客服也能這樣一拉桿就接通真人，世界和平早就實現了。",
       "traits": {
-        "utilitarian": 3,
+        "utilitarian": 2,
         "empathy": 2
       }
     },
@@ -5998,7 +5964,7 @@
       "commentary": "而且電話在第四十一分鐘自動斷線了。",
       "traits": {
         "deontologist": 2,
-        "chaos": 1
+        "empathy": -1
       }
     }
   },
@@ -6044,8 +6010,8 @@
       "verdict": "拒絕異次元干擾，堅持原裝現實",
       "commentary": "傳送門噗一聲關上了，並留下一行小字：「膽小鬼～」。",
       "traits": {
-        "deontologist": 3,
-        "utilitarian": -1
+        "utilitarian": -1,
+        "deontologist": 3
       },
       "setFlags": [
         "avoided_portal"
@@ -6074,7 +6040,7 @@
       "verdict": "你的時薪終於獲得了應有的尊重（0 傷亡）",
       "commentary": "其實仔細算一下，花兩小時省 50 塊真的划不太來啦。",
       "traits": {
-        "utilitarian": 3,
+        "utilitarian": 2,
         "empathy": 2
       }
     },
@@ -6092,6 +6058,7 @@
       "verdict": "排到你們前一個人剛好貼出「今日完售」",
       "commentary": "這句「今日完售」造成的心理創傷，比剛剛電車撞下去還痛。",
       "traits": {
+        "utilitarian": -1,
         "chaos": 2
       }
     }
@@ -6130,8 +6097,7 @@
             "commentary": "蛋殼裡還塞了一張寫著「你超會按按鈕」的榮譽獎狀。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2,
-              "chaos": 1
+              "utilitarian": 1
             }
           },
           {
@@ -6142,7 +6108,7 @@
             "commentary": "扭蛋機貼著一行小字：「機率僅供參考，祝您中獎。」",
             "effect": "explosion",
             "traits": {
-              "chaos": 3
+              "chaos": 1
             }
           }
         ]
@@ -6162,8 +6128,8 @@
       "verdict": "無課金零抽卡派的堅持",
       "commentary": "穩穩走完剩下的軌道也是一種風格！",
       "traits": {
-        "deontologist": 3,
-        "utilitarian": 1
+        "utilitarian": 1,
+        "deontologist": 2
       }
     }
   },
@@ -6189,7 +6155,7 @@
       "commentary": "結果隔天物理課本改寫成《其實東西只是單純想往下掉》，難度反而更抽象了。",
       "traits": {
         "utilitarian": 2,
-        "empathy": 3
+        "empathy": 2
       }
     },
     "stay": {
@@ -6210,7 +6176,7 @@
       "verdict": "牛頓對你比了個大拇指",
       "commentary": "提醒大家：作用力跟反作用力作用在不同物體上，不能互相抵銷喔（突然進入上課模式）。",
       "traits": {
-        "deontologist": 4
+        "deontologist": 2
       }
     }
   },
@@ -6277,8 +6243,8 @@
           "commentary": "教授把最後一本講義遞給你：「其實最難的從來不是拉不拉桿，而是怎麼笑著面對明天的早八。」",
           "effect": "confetti",
           "traits": {
-            "empathy": 4,
-            "utilitarian": 1
+            "utilitarian": 1,
+            "empathy": 4
           }
         },
         "stay": {
@@ -6295,6 +6261,7 @@
           "verdict": "教授默默搖頭把帽子收回盒子",
           "commentary": "「算了，至少你們一路走到了這裡，給你們一點同情分吧。」",
           "traits": {
+            "empathy": -1,
             "chaos": 2
           }
         }
@@ -6320,8 +6287,8 @@
           "commentary": "幽靈教授滿意地化作光點飄走：「記得……下一題也要笑著玩完喔……」",
           "effect": "confetti",
           "traits": {
-            "empathy": 3,
-            "deontologist": 2
+            "deontologist": 2,
+            "empathy": 3
           }
         },
         "stay": {
@@ -6338,7 +6305,7 @@
           "verdict": "連地府都要考慮對你發禁止令了",
           "commentary": "你成功達成了「物理傷害幽靈」的稀有成就。",
           "traits": {
-            "chaos": 2
+            "chaos": 3
           }
         }
       }
@@ -6365,7 +6332,7 @@
       "verdict": "最後 1% 求生檢定",
       "commentary": "手機剩 1% 時的電量，比平常的 20% 還要耐用三倍。",
       "traits": {
-        "utilitarian": 2,
+        "utilitarian": 1,
         "chaos": 1
       },
       "outcomeRoll": {
@@ -6379,7 +6346,7 @@
             "commentary": "全場歡呼得像剛打完世界大賽，建議以後出門真的記得充飽行充。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 2
+              "utilitarian": 1
             }
           },
           {
@@ -6390,7 +6357,7 @@
             "commentary": "最後大家只好在路燈下打大老二等公車。",
             "effect": "explosion",
             "traits": {
-              "chaos": 2
+              "chaos": 1
             }
           }
         ]
@@ -6410,8 +6377,7 @@
       "verdict": "手機黑屏了，世界反而安靜了",
       "commentary": "結果剛關機 30 秒就看到空計程車開過去了。",
       "traits": {
-        "deontologist": 2,
-        "chaos": 1
+        "deontologist": 2
       }
     }
   },
@@ -6437,7 +6403,7 @@
       "commentary": "電車優雅地隱形了，雖然大家還是有點緊張，但至少排版超整齊。",
       "traits": {
         "utilitarian": 2,
-        "chaos": 2
+        "chaos": 1
       }
     },
     "stay": {
@@ -6454,7 +6420,7 @@
       "verdict": "謹慎是美德，只是電車不會等人",
       "commentary": "「不要在週五下午改地球的原始碼！」這句格言流傳萬世。",
       "traits": {
-        "deontologist": 4
+        "deontologist": 2
       }
     }
   },
@@ -6525,8 +6491,8 @@
           "commentary": "希望你們剛剛在螢幕前面笑得很開心！繼續衝刺吧！",
           "effect": "confetti",
           "traits": {
-            "empathy": 4,
-            "utilitarian": 2
+            "utilitarian": 1,
+            "empathy": 4
           }
         },
         "stay": {
@@ -6569,7 +6535,7 @@
           "commentary": "作者摸著額頭從桌子底下爬出來：「好了好了不記仇了，繼續好好玩！」",
           "traits": {
             "utilitarian": 2,
-            "chaos": 1
+            "empathy": 1
           }
         },
         "stay": {
@@ -6614,7 +6580,7 @@
       "commentary": "記憶歸零之後，連第 1 題的古典老番都能重新驚喜一次。",
       "traits": {
         "empathy": 3,
-        "chaos": 2
+        "chaos": 1
       }
     },
     "stay": {
@@ -6632,7 +6598,7 @@
       "commentary": "尤其是被鵝幫追著跑的那一段。",
       "traits": {
         "utilitarian": 1,
-        "chaos": 1
+        "deontologist": 2
       }
     }
   },
@@ -6657,7 +6623,7 @@
       "verdict": "手賤本質檢定！",
       "commentary": "這世上最大的誘惑，就是貼著禁止觸摸的發亮開關。",
       "traits": {
-        "chaos": 3
+        "chaos": 2
       },
       "outcomeRoll": {
         "label": "黃金紙箱終極開箱",
@@ -6670,7 +6636,6 @@
             "commentary": "好啦，至少你誠實面對了自己愛按按鈕的內心。",
             "effect": "confetti",
             "traits": {
-              "chaos": 2,
               "utilitarian": 1
             }
           },
@@ -6682,7 +6647,7 @@
             "commentary": "五個人從紙箱裡爬出來的同時，嘴裡還在辯論康德跟邊沁誰比較帥。",
             "effect": "explosion",
             "traits": {
-              "chaos": 3
+              "chaos": 1
             }
           }
         ]
@@ -6769,8 +6734,8 @@
           "verdict": "雙倍自己聯手判定",
           "commentary": "誰能想到最靠得住的隊友就是隔壁宇宙的你？",
           "traits": {
-            "chaos": 2,
-            "utilitarian": 2
+            "utilitarian": 1,
+            "chaos": 1
           },
           "outcomeRoll": {
             "label": "雙電車長合體",
@@ -6783,7 +6748,7 @@
                 "commentary": "另一個你笑著揮手：「剩下的軌道就交給你啦！」",
                 "effect": "confetti",
                 "traits": {
-                  "utilitarian": 2,
+                  "utilitarian": 1,
                   "empathy": 2
                 }
               },
@@ -6795,7 +6760,7 @@
                 "commentary": "兩個一模一樣的人坐在軌道邊同時喊：「我就說要拉左邊！」",
                 "effect": "explosion",
                 "traits": {
-                  "chaos": 3
+                  "chaos": 1
                 }
               }
             ]
@@ -6815,8 +6780,7 @@
           "verdict": "多重宇宙的默契居然是零",
           "commentary": "披風版的你默默搖搖頭，自己走回傳送門裡去了。",
           "traits": {
-            "deontologist": 2,
-            "chaos": 1
+            "deontologist": 2
           }
         }
       },
@@ -6840,8 +6804,8 @@
           "verdict": "平平安安才是真（0 傷亡）",
           "commentary": "這世界需要會開傳送門的英雄，也需要穩穩握著拉桿的人。",
           "traits": {
-            "deontologist": 2,
-            "utilitarian": 2
+            "utilitarian": 2,
+            "deontologist": 2
           }
         },
         "stay": {
@@ -6898,8 +6862,8 @@
       "commentary": "每一個被你救過或撞飛過的角色都在月台邊朝你揮手（包含幽靈那幾位）。",
       "effect": "confetti",
       "traits": {
-        "empathy": 4,
-        "utilitarian": 2
+        "utilitarian": 1,
+        "empathy": 4
       }
     },
     "stay": {
@@ -6916,8 +6880,8 @@
       "verdict": "你的手速從未動搖",
       "commentary": "你的手速從未動搖，列車繼續全速前進！",
       "traits": {
-        "chaos": 2,
-        "empathy": -1
+        "empathy": -1,
+        "chaos": 2
       }
     }
   },
@@ -6959,8 +6923,8 @@
             "commentary": "所有角色衝上來把你高高拋起——雖然總裁偷偷溜去修煞車了。",
             "effect": "confetti",
             "traits": {
-              "utilitarian": 3,
-              "empathy": 3
+              "utilitarian": 2,
+              "empathy": 2
             }
           },
           {
@@ -6971,7 +6935,7 @@
             "commentary": "整座鐵路總部變成一片閃亮的像素煙火，至少大家總算知道是誰忘記裝煞車了！",
             "effect": "explosion",
             "traits": {
-              "chaos": 4
+              "chaos": 1
             }
           }
         ]
@@ -6999,8 +6963,8 @@
       "verdict": "真正的元兇伏法，總部事故結案！",
       "commentary": "電車終於靠著自然摩擦力減速了下來。明天開始，這家公司應該會先買好 100 組煞車皮！",
       "traits": {
-        "deontologist": 4,
-        "utilitarian": 2
+        "utilitarian": 1,
+        "deontologist": 3
       }
     }
   }
