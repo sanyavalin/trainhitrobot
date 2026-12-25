@@ -1,11 +1,12 @@
 /**
- * hud.js — 頂部狀態列、倒數條與開關狀態同步
+ * hud.js — 頂部狀態列、伏筆數、倒數條與開關狀態同步
  */
 
-export function updateHud({ state, totalLevels, level, displayIndex = null }) {
+export function updateHud({ state, totalLevels, level, displayIndex = null, pendingHooks = 0 }) {
   const lvEl = document.getElementById('hud-level');
   const sacEl = document.getElementById('hud-sacrifices');
   const flagEl = document.getElementById('hud-flags');
+  const pendingEl = document.getElementById('hud-pending');
   const noTimerBtn = document.getElementById('btn-toggle-notimer');
   const soundBtn = document.getElementById('btn-toggle-sound');
   const timerWrap = document.getElementById('hud-timer-wrap');
@@ -17,6 +18,11 @@ export function updateHud({ state, totalLevels, level, displayIndex = null }) {
   if (lvEl) lvEl.textContent = `LV ${displayNum} / ${totalStr}`;
   if (sacEl) sacEl.textContent = `犧牲 ${state.totalDeaths}`;
   if (flagEl) flagEl.textContent = `因果 ${state.causalHits}`;
+
+  if (pendingEl) {
+    pendingEl.hidden = pendingHooks <= 0;
+    pendingEl.textContent = `伏筆 ${pendingHooks}`;
+  }
 
   if (noTimerBtn) {
     const timerEnabled = !state.settings.noTimer;

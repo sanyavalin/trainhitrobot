@@ -1,15 +1,23 @@
 /**
- * ruleEngine.js — 因果連鎖解析、盲盒機率擲骰、道德分數累加與結尾稱號判定
+ * ruleEngine.js — 因果連鎖解析（含動態題號替換）、盲盒擲骰、道德分數與比例制稱號判定
  */
 
 import { TRAIT_KEYS } from '../state.js';
 
+function formatText(text, vars = {}) {
+  if (typeof text !== 'string') return text;
+  return text.replace(/\{(\w+)\}/g, (match, key) =>
+    vars[key] !== undefined && vars[key] !== null ? String(vars[key]) : match
+  );
+}
+
 /**
- * 依據目前持有旗標，解析本關實際套用的題目與選項（含因果變體）
+ * 依據目前持有旗標，解析本關實際套用的題目與選項（含因果變體與動態來源題號）
  */
-export function resolveLevel(rawLevel, flags = []) {
+export function resolveLevel(rawLevel, flags = [], flagOrigins = {}) {
   const flagSet = new Set(flags);
   let activeVariant = null;
+  let matchedFlag = null;
 
   if (Array.isArray(rawLevel.variants)) {
     for (const variant of rawLevel.variants) {
@@ -21,6 +29,7 @@ export function resolveLevel(rawLevel, flags = []) {
         !variant.excludesFlag || !flagSet.has(variant.excludesFlag);
       if (okOne && okAll && okNot) {
         activeVariant = variant;
+        matchedFlag = variant.requiresFlag || (variant.requiresAll?.[0] ?? null);
         break;
       }
     }
@@ -34,6 +43,14 @@ export function resolveLevel(rawLevel, flags = []) {
     };
   }
 
+  const origin = matchedFlag ? flagOrigins?.[matchedFlag] : null;
+  let causalNote = activeVariant.causalNote || '因果回響已觸發：你先前留下的選擇改寫了這條軌道。';
+  if (origin?.qNum) {
+    causalNote = formatText(causalNote, { srcQ: origin.qNum });
+  } else {
+    causalNote = causalNote.replace(/第\s*\{srcQ\}\s*題/g, '前面');
+  }
+
   return {
     ...rawLevel,
     tag: activeVariant.tag ?? rawLevel.tag,
@@ -41,10 +58,15 @@ export function resolveLevel(rawLevel, flags = []) {
     desc: activeVariant.desc ?? rawLevel.desc,
     timeLimit: activeVariant.timeLimit !== undefined ? activeVariant.timeLimit : rawLevel.timeLimit,
     isBlindBox: activeVariant.isBlindBox !== undefined ? activeVariant.isBlindBox : rawLevel.isBlindBox,
-    causalNote: activeVariant.causalNote || '因果回響已觸發：你先前留下的選擇改寫了這條軌道。',
-    pull: activeVariant.pull ? { ...rawLevel.pull, outcomeRoll: null, setFlags: [], flagNote: '', ...activeVariant.pull } : rawLevel.pull,
-    stay: activeVariant.stay ? { ...rawLevel.stay, outcomeRoll: null, setFlags: [], flagNote: '', ...activeVariant.stay } : rawLevel.stay,
+    causalNote,
+    pull: activeVariant.pull
+      ? { ...rawLevel.pull, outcomeRoll: null, setFlags: [], flagNote: '', ...activeVariant.pull }
+      : rawLevel.pull,
+    stay: activeVariant.stay
+      ? { ...rawLevel.stay, outcomeRoll: null, setFlags: [], flagNote: '', ...activeVariant.stay }
+      : rawLevel.stay,
     isCausalHit: true,
+    causalOriginQ: origin?.qNum ?? null,
   };
 }
 
@@ -80,10 +102,11 @@ function mergeTraits(base = {}, extra = {}) {
 /**
  * 結算玩家抉擇並回傳完整的更新資訊（不直接變更 DOM）
  */
-export function resolveChoice(state, level, choiceKey, { timedOut = false } = {}) {
+export function resolveChoice(state, level, choiceKey, { timedOut = false, seqNum = null } = {}) {
   const option = choiceKey === 'pull' ? level.pull : level.stay;
   const pullVotePct = Number(level.pull?.votePct ?? 50);
   const stayVotePct = 100 - pullVotePct;
+  const displaySeq = seqNum ?? state.currentIndex + 1;
 
   let deaths = Number(option.deaths) || 0;
   let verdict = option.verdict || (choiceKey === 'pull' ? '你拉下了控制桿' : '你選擇維持不動');
@@ -112,14 +135,12 @@ export function resolveChoice(state, level, choiceKey, { timedOut = false } = {}
     }
   }
 
-  // 超時罰站自動視同不作為
   if (timedOut) {
     verdict = `超時失速！${verdict}`;
     commentary = `倒數歸零時你的手還僵在半空中，電車替你做了決定。${commentary}`;
     traitDelta = mergeTraits(traitDelta, { chaos: 1 });
   }
 
-  // 去重並記錄新旗標（只留下本題新增的因果標記給 UI 顯示）
   const existing = new Set(state.flags);
   const newlySetFlags = [];
   for (const f of addedFlags) {
@@ -129,7 +150,6 @@ export function resolveChoice(state, level, choiceKey, { timedOut = false } = {}
     }
   }
 
-  // 寫回狀態
   state.totalDeaths += deaths;
   if (choiceKey === 'pull') state.pulledCount += 1;
   if (rollResult) state.rollCount += 1;
@@ -140,11 +160,13 @@ export function resolveChoice(state, level, choiceKey, { timedOut = false } = {}
     state.traits[key] = (Number(state.traits[key]) || 0) + (Number(traitDelta[key]) || 0);
   }
 
+  const isHookPlanted = !level.isCausalHit && Boolean(option.flagNote && newlySetFlags.length);
   const causalMessage = level.isCausalHit
     ? level.causalNote
-    : (option.flagNote && newlySetFlags.length ? option.flagNote : '');
+    : (isHookPlanted ? option.flagNote : '');
 
   const record = {
+    seqNum: displaySeq,
     levelId: level.id,
     tag: level.tag,
     title: level.title,
@@ -170,6 +192,7 @@ export function resolveChoice(state, level, choiceKey, { timedOut = false } = {}
     effect,
     rollResult,
     causalMessage,
+    isHookPlanted,
     newlySetFlags,
     poll: {
       pullPct: pullVotePct,
@@ -200,21 +223,35 @@ export function getDominantTrait(traits) {
 }
 
 /**
- * 依總犧牲、拉桿次數與四維光譜匹配結尾稱號
+ * 依比例門檻與四維光譜匹配結尾稱號（自動適配 5～100 題任一局數）
  */
 export function evaluateTitle(state, titlesData = []) {
+  const total = Math.max(1, state.totalLevels || state.history?.length || 1);
+  const avgDeaths = state.totalDeaths / total;
+  const pullRate = state.pulledCount / total;
+  const rollRate = state.rollCount / total;
   const dominant = getDominantTrait(state.traits);
+
+  const materialize = (entry) => ({
+    ...entry,
+    subtitle: formatText(entry.subtitle || '', { total }),
+  });
 
   for (const entry of titlesData) {
     const rule = entry.rule || {};
-    if (rule.fallback) return entry;
+    if (rule.fallback) return materialize(entry);
 
     if (rule.maxDeaths !== undefined && state.totalDeaths > rule.maxDeaths) continue;
     if (rule.minDeaths !== undefined && state.totalDeaths < rule.minDeaths) continue;
+    if (rule.maxAvgDeaths !== undefined && avgDeaths > rule.maxAvgDeaths) continue;
+    if (rule.minAvgDeaths !== undefined && avgDeaths < rule.minAvgDeaths) continue;
     if (rule.minPulled !== undefined && state.pulledCount < rule.minPulled) continue;
     if (rule.maxPulled !== undefined && state.pulledCount > rule.maxPulled) continue;
+    if (rule.minPullRate !== undefined && pullRate < rule.minPullRate) continue;
+    if (rule.maxPullRate !== undefined && pullRate > rule.maxPullRate) continue;
     if (rule.minCausalHits !== undefined && state.causalHits < rule.minCausalHits) continue;
     if (rule.minRolls !== undefined && state.rollCount < rule.minRolls) continue;
+    if (rule.minRollRate !== undefined && rollRate < rule.minRollRate) continue;
     if (rule.dominantTrait && dominant !== rule.dominantTrait) continue;
 
     if (rule.minTrait) {
@@ -224,15 +261,16 @@ export function evaluateTitle(state, titlesData = []) {
       if (!ok) continue;
     }
 
-    return entry;
+    return materialize(entry);
   }
 
-  return titlesData[titlesData.length - 1] || {
+  const fallback = titlesData[titlesData.length - 1] || {
     id: 'default',
     kicker: 'END REPORT // SURVIVOR',
     name: '兼職電車長',
-    subtitle: '你順利開完了 100 道軌道，哲學系教授決定給你一顆微妙的印章。',
+    subtitle: '你順利開完了全部 {total} 道軌道，哲學系教授決定給你一顆微妙的印章。',
     accent: '#f5c542',
     icon: 'trolley',
   };
+  return materialize(fallback);
 }

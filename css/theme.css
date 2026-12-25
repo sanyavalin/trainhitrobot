@@ -438,3 +438,58 @@ body {
   box-shadow: var(--shadow-hard);
   background-color: var(--surface-inset);
 }
+
+/* ==================== 題數選擇器與伏筆徽章（V3.0） ==================== */
+.count-picker {
+  background-color: var(--surface-inset);
+  border: 2px solid var(--border-mid);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.count-picker-label {
+  color: var(--accent-yellow);
+  font-size: 14px;
+}
+
+.count-chip {
+  font-size: 14px;
+  background-color: var(--surface-2);
+  border-width: 2px;
+  border-color: var(--border-mid);
+  color: var(--text-main);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.count-chip.is-selected {
+  background-color: var(--accent-yellow);
+  border-color: var(--border-dark);
+  color: #1a1405;
+  box-shadow:
+    inset 0 -3px 0 var(--accent-yellow-dark),
+    var(--shadow-hard-sm);
+}
+
+.count-custom-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.count-input {
+  font-family: var(--font-display);
+  font-size: 12px;
+  background-color: var(--surface-1);
+  color: var(--accent-yellow);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-none);
+  text-align: center;
+}
+
+.count-input:focus-visible {
+  outline: 2px dashed var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+.chip--pending {
+  color: var(--accent-purple);
+  border-color: var(--accent-purple-dark);
+}

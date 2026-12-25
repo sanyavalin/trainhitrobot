@@ -1,5 +1,5 @@
 /**
- * outcomePanel.js — 選後結果揭曉面板（投票比例、盲盒揭曉、因果徽章與短評）
+ * outcomePanel.js — 選後結果揭曉面板（投票比例、盲盒揭曉、因果伏筆/回響徽章與短評）
  */
 
 import { TRAIT_KEYS, TRAIT_META } from '../state.js';
@@ -9,7 +9,7 @@ export function hideOutcomePanel() {
   if (panel) panel.hidden = true;
 }
 
-export function showOutcomePanel(result, { isLastLevel = false } = {}) {
+export function showOutcomePanel(result, { isLastLevel = false, scheduledCount = 0 } = {}) {
   const panel = document.getElementById('outcome-panel');
   const verdictEl = document.getElementById('outcome-verdict');
   const casualtyEl = document.getElementById('outcome-casualty');
@@ -44,7 +44,14 @@ export function showOutcomePanel(result, { isLastLevel = false } = {}) {
 
   if (result.causalMessage) {
     causalEl.hidden = false;
-    causalEl.textContent = `因果連線｜${result.causalMessage}`;
+    if (result.isHookPlanted) {
+      const hint = scheduledCount > 0 ? '（已排進接下來幾題，準備看後續！）' : '';
+      causalEl.textContent = `因果伏筆｜${result.causalMessage}${hint}`;
+      causalEl.className = 'info-strip strip--purple';
+    } else {
+      causalEl.textContent = `因果連線｜${result.causalMessage}`;
+      causalEl.className = 'info-strip strip--teal';
+    }
   } else {
     causalEl.hidden = true;
   }

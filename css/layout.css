@@ -624,3 +624,44 @@ h1, h2, h3, p, ul, ol {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==================== 題數選擇器版面（V3.0） ==================== */
+.count-picker {
+  width: 100%;
+  max-width: 560px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.count-chip {
+  padding: 8px 12px;
+  min-height: 40px;
+}
+
+.count-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.count-input {
+  width: 80px;
+  height: 36px;
+  padding: 4px 6px;
+}
+
+.count-preview-note {
+  font-size: 13px;
+  line-height: 1.5;
+}

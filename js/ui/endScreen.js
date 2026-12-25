@@ -72,10 +72,11 @@ export function renderEndScreen({ state, titleInfo, totalLevels }) {
     }
   }
 
-  // 整局時間軸
+  // 整局時間軸（顯示本局實際順序 Q01～Q{total}）
   if (timelineWrap) {
     timelineWrap.innerHTML = '';
-    for (const item of state.history) {
+    const padW = Math.max(2, String(totalLevels).length);
+    state.history.forEach((item, idx) => {
       const li = document.createElement('li');
       li.className = 'timeline-item';
 
@@ -83,8 +84,9 @@ export function renderEndScreen({ state, titleInfo, totalLevels }) {
       top.className = 'timeline-item-top';
 
       const left = document.createElement('strong');
-      const lvStr = String(item.levelId).padStart(Math.max(2, String(totalLevels).length), '0');
-      left.textContent = `LV${lvStr}｜${item.title}`;
+      const seqNum = item.seqNum || idx + 1;
+      const lvStr = String(seqNum).padStart(padW, '0');
+      left.textContent = `Q${lvStr}｜${item.title}`;
 
       const badge = document.createElement('span');
       badge.className = `pixel-badge ${item.deaths === 0 ? 'badge--teal' : 'badge--red'}`;
@@ -105,7 +107,7 @@ export function renderEndScreen({ state, titleInfo, totalLevels }) {
       li.appendChild(top);
       li.appendChild(detail);
       timelineWrap.appendChild(li);
-    }
+    });
   }
 
   // 繪製 PNG 分享圖卡

@@ -39,7 +39,7 @@
     <!-- ==================== 畫面一：標題頁 ==================== -->
     <section id="screen-title" class="screen is-active" aria-label="遊戲標題頁">
       <div class="pixel-panel title-card">
-        <div class="title-kicker">RAILWAY ETHICS TERMINAL // V2.0 (100 LEVELS)</div>
+        <div class="title-kicker">RAILWAY ETHICS TERMINAL // V3.0</div>
         <h1 class="game-logo">
           電車難題<span class="logo-accent">：荒謬軌跡</span>
         </h1>
@@ -56,7 +56,7 @@
 
         <p class="title-desc">
           煞車又失靈了，哲學系教授也又雙叒沒來上班。<br />
-          面對 <strong>100 道越來越離譜的軌道抉擇</strong>，你負責拉桿、扛鍋，以及順便檢驗自己的人性殘值。
+          題庫共收錄 <strong>100 道荒謬題目</strong>：每局固定由<strong>經典第 1 題</strong>開場，其餘隨機抽選，並自動把故事伏筆的因果後續接進本局！
         </p>
 
         <ul class="feature-tags" aria-label="遊戲特色">
@@ -66,6 +66,24 @@
           <li class="pixel-badge badge--red">失速限時</li>
           <li class="pixel-badge badge--blue">像素稱號卡</li>
         </ul>
+
+        <div id="question-count-picker" class="count-picker" aria-label="選擇本局題數">
+          <div class="count-picker-label">選擇本局題數</div>
+          <div class="count-preset-row">
+            <button type="button" class="pixel-btn count-chip" data-count="10" aria-pressed="false">10 題</button>
+            <button type="button" class="pixel-btn count-chip is-selected" data-count="20" aria-pressed="true">20 題</button>
+            <button type="button" class="pixel-btn count-chip" data-count="30" aria-pressed="false">30 題</button>
+            <button type="button" class="pixel-btn count-chip" data-count="50" aria-pressed="false">50 題</button>
+            <button type="button" class="pixel-btn count-chip" data-count="100" aria-pressed="false">100 題</button>
+          </div>
+          <div class="count-custom-row">
+            <label for="custom-count-input" class="count-custom-label">自訂（5～100 題）：</label>
+            <input id="custom-count-input" class="count-input" type="number" min="5" max="100" value="20" inputmode="numeric" />
+          </div>
+          <p id="count-preview-note" class="count-preview-note text-muted">
+            本局共 20 題：經典第 1 題開場 + 隨機抽選 19 題（遇到故事題會自動排入後續因果）
+          </p>
+        </div>
 
         <div class="title-options">
           <label class="toggle-chip" for="start-notimer-toggle">
@@ -109,9 +127,10 @@
       <!-- 頂部 HUD 狀態列 -->
       <header id="hud" class="pixel-panel hud">
         <div class="hud-group hud-stats">
-          <span id="hud-level" class="hud-chip chip--level">LV 001 / 100</span>
+          <span id="hud-level" class="hud-chip chip--level">LV 01 / 20</span>
           <span id="hud-sacrifices" class="hud-chip chip--danger">犧牲 0</span>
           <span id="hud-flags" class="hud-chip chip--causal">因果 0</span>
+          <span id="hud-pending" class="hud-chip chip--pending" hidden>伏筆 0</span>
         </div>
 
         <div id="hud-timer-wrap" class="hud-timer-wrap" hidden>
@@ -256,7 +275,7 @@
         </div>
         <div class="pixel-panel stat-box">
           <span class="stat-label">拉桿次數</span>
-          <strong id="stat-pulled-count" class="stat-value text-yellow">0 / 100</strong>
+          <strong id="stat-pulled-count" class="stat-value text-yellow">0 / 20</strong>
         </div>
         <div class="pixel-panel stat-box">
           <span class="stat-label">盲盒 / 擲骰</span>

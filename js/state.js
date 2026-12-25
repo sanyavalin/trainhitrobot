@@ -1,8 +1,8 @@
 /**
- * state.js — 遊戲進度、道德光譜、因果旗標與 localStorage 存檔管理
+ * state.js — 遊戲進度、隨機因果牌組、道德光譜與 localStorage 存檔管理
  */
 
-const SAVE_KEY = 'trolley_absurd_save_v1';
+const SAVE_KEY = 'trolley_absurd_save_v2';
 const STATS_KEY = 'trolley_absurd_stats_v1';
 const SETTINGS_KEY = 'trolley_absurd_settings_v1';
 
@@ -40,6 +40,12 @@ function safeRemove(key) {
   }
 }
 
+export function clampQuestionCount(val, maxLevels = 100) {
+  const n = Math.round(Number(val));
+  if (!Number.isFinite(n)) return Math.min(20, maxLevels);
+  return Math.max(5, Math.min(maxLevels, n));
+}
+
 export function createEmptyTraits() {
   return {
     utilitarian: 0,
@@ -49,18 +55,20 @@ export function createEmptyTraits() {
   };
 }
 
-export function loadSettings() {
+export function loadSettings(maxLevels = 100) {
   const saved = safeRead(SETTINGS_KEY, {});
   return {
     noTimer: Boolean(saved?.noTimer),
     sound: saved?.sound !== undefined ? Boolean(saved.sound) : true,
+    targetCount: clampQuestionCount(saved?.targetCount ?? 20, maxLevels),
   };
 }
 
-export function saveSettings(settings) {
+export function saveSettings(settings, maxLevels = 100) {
   safeWrite(SETTINGS_KEY, {
     noTimer: Boolean(settings.noTimer),
     sound: Boolean(settings.sound),
+    targetCount: clampQuestionCount(settings.targetCount ?? 20, maxLevels),
   });
 }
 
@@ -71,39 +79,47 @@ export function loadLifetimeStats() {
       completedRuns: 0,
       lastTitle: '',
       lastDeaths: null,
-      bestDeaths: null,
+      lastTotal: null,
+      bestAvgDeaths: null,
     };
   }
   return {
     completedRuns: Number(saved.completedRuns) || 0,
     lastTitle: String(saved.lastTitle || ''),
     lastDeaths: saved.lastDeaths === null || saved.lastDeaths === undefined ? null : Number(saved.lastDeaths),
-    bestDeaths: saved.bestDeaths === null || saved.bestDeaths === undefined ? null : Number(saved.bestDeaths),
+    lastTotal: saved.lastTotal === null || saved.lastTotal === undefined ? null : Number(saved.lastTotal),
+    bestAvgDeaths: saved.bestAvgDeaths === null || saved.bestAvgDeaths === undefined ? null : Number(saved.bestAvgDeaths),
   };
 }
 
-export function recordCompletedRun(titleName, totalDeaths) {
+export function recordCompletedRun(titleName, totalDeaths, totalLevels) {
   const stats = loadLifetimeStats();
+  const avg = totalLevels > 0 ? totalDeaths / totalLevels : totalDeaths;
   stats.completedRuns += 1;
   stats.lastTitle = titleName;
   stats.lastDeaths = totalDeaths;
-  if (stats.bestDeaths === null || totalDeaths < stats.bestDeaths) {
-    stats.bestDeaths = totalDeaths;
+  stats.lastTotal = totalLevels;
+  if (stats.bestAvgDeaths === null || avg < stats.bestAvgDeaths) {
+    stats.bestAvgDeaths = Math.round(avg * 100) / 100;
   }
   safeWrite(STATS_KEY, stats);
   return stats;
 }
 
-export function createNewRunState(totalLevels, settings = loadSettings()) {
+export function createNewRunState(deck, settings = loadSettings()) {
   return {
-    version: 1,
-    totalLevels,
+    version: 2,
+    totalLevels: deck.length,
+    deck: [...deck],
     currentIndex: 0,
     totalDeaths: 0,
     pulledCount: 0,
     rollCount: 0,
     causalHits: 0,
     flags: [],
+    flagOrigins: {},
+    deferredFollowUps: {},
+    scheduledCheckpoints: [],
     traits: createEmptyTraits(),
     history: [],
     finished: false,
@@ -111,30 +127,49 @@ export function createNewRunState(totalLevels, settings = loadSettings()) {
   };
 }
 
-export function hasSavedProgress(totalLevels = 100) {
+export function getSavedProgressSummary() {
   const data = safeRead(SAVE_KEY, null);
-  return Boolean(
-    data &&
-    !data.finished &&
-    Array.isArray(data.history) &&
-    data.history.length > 0 &&
-    data.currentIndex < (data.totalLevels || totalLevels)
-  );
+  if (
+    !data ||
+    data.finished ||
+    !Array.isArray(data.deck) ||
+    data.deck.length === 0 ||
+    !Array.isArray(data.history) ||
+    data.history.length === 0 ||
+    data.currentIndex >= data.deck.length
+  ) {
+    return null;
+  }
+  return {
+    currentQuestion: Math.min(data.currentIndex + 1, data.deck.length),
+    totalLevels: data.deck.length,
+  };
 }
 
-export function loadSavedRun(totalLevels) {
+export function hasSavedProgress() {
+  return getSavedProgressSummary() !== null;
+}
+
+export function loadSavedRun(maxLevels = 100) {
   const data = safeRead(SAVE_KEY, null);
-  if (!data || typeof data !== 'object' || data.finished) return null;
-  const settings = loadSettings();
+  if (!data || typeof data !== 'object' || data.finished || !Array.isArray(data.deck) || !data.deck.length) {
+    return null;
+  }
+  const settings = loadSettings(maxLevels);
+  const totalLevels = data.deck.length;
   return {
-    version: 1,
+    version: 2,
     totalLevels,
+    deck: [...data.deck],
     currentIndex: Math.min(Math.max(0, Number(data.currentIndex) || 0), totalLevels - 1),
     totalDeaths: Number(data.totalDeaths) || 0,
     pulledCount: Number(data.pulledCount) || 0,
     rollCount: Number(data.rollCount) || 0,
     causalHits: Number(data.causalHits) || 0,
     flags: Array.isArray(data.flags) ? [...new Set(data.flags)] : [],
+    flagOrigins: data.flagOrigins && typeof data.flagOrigins === 'object' ? { ...data.flagOrigins } : {},
+    deferredFollowUps: data.deferredFollowUps && typeof data.deferredFollowUps === 'object' ? { ...data.deferredFollowUps } : {},
+    scheduledCheckpoints: Array.isArray(data.scheduledCheckpoints) ? [...data.scheduledCheckpoints] : [],
     traits: {
       ...createEmptyTraits(),
       ...(data.traits && typeof data.traits === 'object' ? data.traits : {}),

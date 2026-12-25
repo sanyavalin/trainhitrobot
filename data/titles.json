@@ -3,22 +3,22 @@
     "id": "saint",
     "kicker": "END REPORT // RANK SSS",
     "name": "歐皇附體的鐵路聖人",
-    "subtitle": "100 題跑完居然還能把傷亡壓在地板以下！機率女神是不是欠你錢？哲學系教授當場退學去拜你為師。",
+    "subtitle": "這 {total} 題跑完居然還能把傷亡壓在地板以下！機率女神是不是欠你錢？哲學系教授當場退學去拜你為師。",
     "accent": "#38b6a8",
     "icon": "duck",
     "rule": {
-      "maxDeaths": 75
+      "maxAvgDeaths": 0.9
     }
   },
   {
     "id": "disaster",
     "kicker": "END REPORT // RANK F--",
     "name": "熱力學認證的移動災難",
-    "subtitle": "100 題裡你開的根本不是電車，是帶著鐵輪的推土機。連大白鵝、暴龍跟 AI 都把你的照片貼在門口避邪。",
+    "subtitle": "這 {total} 題裡你開的根本不是電車，是帶著鐵輪的推土機。連大白鵝、暴龍跟 AI 都把你的照片貼在門口避邪。",
     "accent": "#e84855",
     "icon": "skull",
     "rule": {
-      "minDeaths": 295
+      "minAvgDeaths": 2.85
     }
   },
   {
@@ -29,36 +29,37 @@
     "accent": "#a875f8",
     "icon": "box",
     "rule": {
-      "minRolls": 22
+      "minRollRate": 0.22,
+      "minRolls": 2
     }
   },
   {
     "id": "lever_addict",
     "kicker": "END REPORT // SPECIAL",
     "name": "職業改道拉桿狂魔",
-    "subtitle": "100 題你拉到控制桿都快磨成牙籤了。對你來說，道德難題的重點可能只是「有按鈕就要狠狠按下去」。",
+    "subtitle": "這 {total} 題你拉到控制桿都快磨成牙籤了。對你來說，道德難題的重點可能只是「有按鈕就要狠狠按下去」。",
     "accent": "#f5c542",
     "icon": "trolley",
     "rule": {
-      "minPulled": 80
+      "minPullRate": 0.8
     }
   },
   {
     "id": "zen_observer",
     "kicker": "END REPORT // SPECIAL",
     "name": "佛系看戲鐵道長",
-    "subtitle": "100 題下來控制桿幾乎跟全新的一樣。你用行動完美詮釋了「只要我不出手，一切都是煞車廠的鍋」。",
+    "subtitle": "這 {total} 題下來控制桿幾乎跟全新的一樣。你用行動完美詮釋了「只要我不出手，一切都是煞車廠的鍋」。",
     "accent": "#5c8df6",
     "icon": "ghost",
     "rule": {
-      "maxPulled": 18
+      "maxPullRate": 0.2
     }
   },
   {
     "id": "chaos_writer",
     "kicker": "END REPORT // ARCHETYPE",
     "name": "混沌軌跡的首席編劇",
-    "subtitle": "功利？原則？都不重要！你最在乎的是「這樣選等一下會不會比較好笑」，把 100 題玩成大型荒謬喜劇。",
+    "subtitle": "功利？原則？都不重要！你最在乎的是「這樣選等一下會不會比較好笑」，把這 {total} 題玩成大型荒謬喜劇。",
     "accent": "#a875f8",
     "icon": "alien",
     "rule": {
@@ -80,7 +81,7 @@
     "id": "rule_guardian",
     "kicker": "END REPORT // ARCHETYPE",
     "name": "法典成精的煞車觀測員",
-    "subtitle": "你不輕易打破規則，也不愛當亂推人的那隻手。就算車子失速衝了 100 關，程序正義還是要走滿！",
+    "subtitle": "你不輕易打破規則，也不愛當亂推人的那隻手。就算車子失速衝了 {total} 題，程序正義還是要走滿！",
     "accent": "#5c8df6",
     "icon": "lawyer",
     "rule": {
@@ -101,8 +102,8 @@
   {
     "id": "fallback",
     "kicker": "END REPORT // SURVIVOR",
-    "name": "勉強及格的百題電車長",
-    "subtitle": "你居然真的搖搖晃晃開完了全部 100 題，良心還剩半格電，足夠明天繼續上課或上班。",
+    "name": "勉強及格的兼職電車長",
+    "subtitle": "你搖搖晃晃開完了全部 {total} 題，良心還剩半格電，足夠明天繼續上課或上班。",
     "accent": "#f5c542",
     "icon": "trolley",
     "rule": {

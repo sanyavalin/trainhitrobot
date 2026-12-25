@@ -1,18 +1,25 @@
 /**
- * main.js — 遊戲進入點、資料載入、事件綁定與畫面切換
+ * main.js — 遊戲進入點、題數選擇、隨機因果牌組排程、事件綁定與畫面切換
  */
 
 import {
+  clampQuestionCount,
   createNewRunState,
   loadSettings,
   saveSettings,
   loadLifetimeStats,
   recordCompletedRun,
-  hasSavedProgress,
+  getSavedProgressSummary,
   loadSavedRun,
   saveRun,
   clearSavedRun,
 } from './state.js';
+import {
+  buildInitialDeck,
+  getNextLevelFromDeck,
+  scheduleFollowUps,
+  countPendingFollowUps,
+} from './engine/deckManager.js';
 import { resolveLevel, resolveChoice, evaluateTitle } from './engine/ruleEngine.js';
 import { CrisisTimer } from './engine/timer.js';
 import { RetroAudio } from './engine/audio.js';
@@ -26,6 +33,7 @@ let levels = [];
 let titles = [];
 let state = null;
 let activeLevel = null;
+let activeSeqNum = 1;
 let isLocked = false;
 let showingOutcome = false;
 let currentTitleInfo = null;
@@ -43,7 +51,7 @@ const timer = new CrisisTimer({
     }
   },
   onTimeout: () => {
-    if (!isLocked && !showingOutcome && state?.currentIndex < levels.length) {
+    if (!isLocked && !showingOutcome && state && state.currentIndex < state.totalLevels) {
       handleChoice('stay', { timedOut: true });
     }
   },
@@ -82,27 +90,65 @@ function showScreen(name) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function syncCountPickerUI(selectedCount) {
+  const maxN = levels.length || 100;
+  const clamped = clampQuestionCount(selectedCount, maxN);
+  const customInput = document.getElementById('custom-count-input');
+  const noteEl = document.getElementById('count-preview-note');
+  const presetBtns = document.querySelectorAll('.count-chip[data-count]');
+
+  presetBtns.forEach((btn) => {
+    const val = Number(btn.dataset.count);
+    const active = val === clamped;
+    btn.classList.toggle('is-selected', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  if (customInput) {
+    customInput.max = String(maxN);
+    customInput.value = String(clamped);
+  }
+
+  if (noteEl) {
+    if (clamped >= maxN) {
+      noteEl.textContent = `全制霸模式：經典第 1 題開場 + 其餘 ${maxN - 1} 題全隨機收錄（完整串接所有因果線）`;
+    } else {
+      noteEl.textContent = `本局共 ${clamped} 題：經典第 1 題開場 + 隨機抽選 ${clamped - 1} 題（遇到故事題會自動排入後續因果）`;
+    }
+  }
+}
+
 function refreshTitleScreen() {
-  const settings = loadSettings();
+  const maxN = levels.length || 100;
+  const settings = loadSettings(maxN);
   const noTimerToggle = document.getElementById('start-notimer-toggle');
   const soundToggle = document.getElementById('start-sound-toggle');
   const continueBtn = document.getElementById('btn-continue');
   const resetBtn = document.getElementById('btn-reset-save');
   const historyEl = document.getElementById('title-history');
 
+  syncCountPickerUI(settings.targetCount);
+
   if (noTimerToggle) noTimerToggle.checked = settings.noTimer;
   if (soundToggle) soundToggle.checked = settings.sound;
   audio.setEnabled(settings.sound);
 
-  const canContinue = hasSavedProgress(levels.length);
-  if (continueBtn) continueBtn.hidden = !canContinue;
-  if (resetBtn) resetBtn.hidden = !canContinue;
+  const saved = getSavedProgressSummary();
+  if (continueBtn) {
+    continueBtn.hidden = !saved;
+    if (saved) {
+      continueBtn.textContent = `繼續上次進度（第 ${saved.currentQuestion} / ${saved.totalLevels} 題）`;
+    }
+  }
+  if (resetBtn) resetBtn.hidden = !saved;
 
   const stats = loadLifetimeStats();
   if (historyEl) {
     if (stats.completedRuns > 0) {
       historyEl.hidden = false;
-      historyEl.textContent = `累計通關 ${stats.completedRuns} 次｜上次稱號：${stats.lastTitle}（犧牲 ${stats.lastDeaths}）｜最佳紀錄：${stats.bestDeaths}`;
+      const lastLen = stats.lastTotal ? `${stats.lastTotal} 題・` : '';
+      const bestText = stats.bestAvgDeaths !== null ? `｜最佳平均犧牲：${stats.bestAvgDeaths}/題` : '';
+      historyEl.textContent = `累計通關 ${stats.completedRuns} 次｜上次稱號：${stats.lastTitle}（${lastLen}犧牲 ${stats.lastDeaths}）${bestText}`;
     } else {
       historyEl.hidden = true;
     }
@@ -113,8 +159,15 @@ function startNewGame() {
   audio.unlock();
   audio.click();
   clearSavedRun();
-  const settings = loadSettings();
-  state = createNewRunState(levels.length, settings);
+  const maxN = levels.length || 100;
+  const settings = loadSettings(maxN);
+  const customInput = document.getElementById('custom-count-input');
+  const targetCount = clampQuestionCount(customInput ? customInput.value : settings.targetCount, maxN);
+  settings.targetCount = targetCount;
+  saveSettings(settings, maxN);
+
+  const { deck } = buildInitialDeck(levels, targetCount);
+  state = createNewRunState(deck, settings);
   saveRun(state);
   showScreen('game');
   loadCurrentLevel();
@@ -123,7 +176,7 @@ function startNewGame() {
 function continueGame() {
   audio.unlock();
   audio.click();
-  const loaded = loadSavedRun(levels.length);
+  const loaded = loadSavedRun(levels.length || 100);
   if (!loaded) {
     startNewGame();
     return;
@@ -139,15 +192,29 @@ function loadCurrentLevel() {
   showingOutcome = false;
   isLocked = false;
 
-  const raw = levels[state.currentIndex];
+  if (!state || state.currentIndex >= state.totalLevels) {
+    finishGame();
+    return;
+  }
+
+  const raw = getNextLevelFromDeck(state, levels, state.currentIndex);
   if (!raw) {
     finishGame();
     return;
   }
 
-  activeLevel = resolveLevel(raw, state.flags);
+  activeSeqNum = state.currentIndex + 1;
+  activeLevel = resolveLevel(raw, state.flags, state.flagOrigins);
+  const pendingHooks = countPendingFollowUps(state, levels, state.currentIndex + 1);
+
   sceneCanvas?.setLevel(activeLevel);
-  updateHud({ state, totalLevels: levels.length, level: activeLevel, displayIndex: activeLevel ? activeLevel.id - 1 : state.currentIndex });
+  updateHud({
+    state,
+    totalLevels: state.totalLevels,
+    level: activeLevel,
+    displayIndex: state.currentIndex,
+    pendingHooks,
+  });
   renderSceneBadges(activeLevel, state.settings.noTimer);
 
   const tagEl = document.getElementById('scenario-tag');
@@ -167,9 +234,11 @@ function loadCurrentLevel() {
   }
   if (causalEl) {
     causalEl.hidden = !activeLevel.isCausalHit;
-    causalEl.textContent = activeLevel.isCausalHit ? '⚡ 前情因果已改寫本題' : '';
+    causalEl.textContent = activeLevel.isCausalHit
+      ? (activeLevel.causalOriginQ ? `⚡ 延續你在第 ${activeLevel.causalOriginQ} 題的選擇` : '⚡ 前情因果已改寫本題')
+      : '';
   }
-  if (titleEl) titleEl.textContent = activeLevel.title;
+  if (titleEl) titleEl.textContent = `第 ${activeSeqNum} 題：${activeLevel.title}`;
   if (descEl) descEl.textContent = activeLevel.desc;
 
   if (pullTitle) pullTitle.textContent = activeLevel.pull.label;
@@ -205,7 +274,16 @@ function handleChoice(choiceKey, { timedOut = false } = {}) {
     audio.stay();
   }
 
-  const result = resolveChoice(state, activeLevel, choiceKey, { timedOut });
+  const currentIdx = state.currentIndex;
+  const result = resolveChoice(state, activeLevel, choiceKey, { timedOut, seqNum: activeSeqNum });
+  const injectedIds = scheduleFollowUps({
+    state,
+    levels,
+    level: activeLevel,
+    newlySetFlags: result.newlySetFlags,
+    currentIdx,
+  });
+
   if (result.rollResult) {
     audio.roll();
   }
@@ -217,15 +295,23 @@ function handleChoice(choiceKey, { timedOut = false } = {}) {
       audio.crash();
     }
 
-    updateHud({ state, totalLevels: levels.length, level: activeLevel, displayIndex: activeLevel ? activeLevel.id - 1 : state.currentIndex });
+    const pendingHooks = countPendingFollowUps(state, levels, currentIdx + 1);
+    updateHud({
+      state,
+      totalLevels: state.totalLevels,
+      level: activeLevel,
+      displayIndex: currentIdx,
+      pendingHooks,
+    });
+
     showingOutcome = true;
     isLocked = false;
-    const isLastLevel = state.currentIndex >= levels.length - 1;
-    showOutcomePanel(result, { isLastLevel });
+    const isLastLevel = currentIdx >= state.totalLevels - 1;
+    showOutcomePanel(result, { isLastLevel, scheduledCount: injectedIds.length });
 
-    // 推進進度並存檔（重新整理會停在下一關）
+    // 推進進度並存檔（重新整理會停在下一關，且保留完整動態因果牌組）
     state.currentIndex += 1;
-    if (state.currentIndex >= levels.length) {
+    if (state.currentIndex >= state.totalLevels) {
       state.finished = true;
       clearSavedRun();
     } else {
@@ -242,7 +328,7 @@ function handleChoice(choiceKey, { timedOut = false } = {}) {
 function goNext() {
   if (!showingOutcome) return;
   audio.click();
-  if (state.currentIndex >= levels.length) {
+  if (state.currentIndex >= state.totalLevels) {
     finishGame();
   } else {
     loadCurrentLevel();
@@ -253,32 +339,56 @@ function finishGame() {
   timer.stop();
   state.finished = true;
   clearSavedRun();
+  const totalLevels = state.totalLevels || state.history.length;
   currentTitleInfo = evaluateTitle(state, titles);
-  recordCompletedRun(currentTitleInfo.name, state.totalDeaths);
+  recordCompletedRun(currentTitleInfo.name, state.totalDeaths, totalLevels);
   audio.endFanfare();
   showScreen('end');
 
-  // 確保字型就緒後重繪 PNG 圖卡
-  renderEndScreen({ state, titleInfo: currentTitleInfo, totalLevels: levels.length });
+  renderEndScreen({ state, titleInfo: currentTitleInfo, totalLevels });
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
-      renderEndScreen({ state, titleInfo: currentTitleInfo, totalLevels: levels.length });
+      renderEndScreen({ state, titleInfo: currentTitleInfo, totalLevels });
     });
   }
 }
 
 function bindEvents() {
+  const maxN = levels.length || 100;
+
+  // 題數快速按鈕
+  document.querySelectorAll('.count-chip[data-count]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = clampQuestionCount(btn.dataset.count, maxN);
+      const s = loadSettings(maxN);
+      s.targetCount = val;
+      saveSettings(s, maxN);
+      syncCountPickerUI(val);
+      audio.click();
+    });
+  });
+
+  // 自訂題數輸入
+  document.getElementById('custom-count-input')?.addEventListener('change', (e) => {
+    const val = clampQuestionCount(e.target.value, maxN);
+    const s = loadSettings(maxN);
+    s.targetCount = val;
+    saveSettings(s, maxN);
+    syncCountPickerUI(val);
+    audio.click();
+  });
+
   document.getElementById('start-notimer-toggle')?.addEventListener('change', (e) => {
-    const s = loadSettings();
+    const s = loadSettings(maxN);
     s.noTimer = e.target.checked;
-    saveSettings(s);
+    saveSettings(s, maxN);
     audio.click();
   });
 
   document.getElementById('start-sound-toggle')?.addEventListener('change', (e) => {
-    const s = loadSettings();
+    const s = loadSettings(maxN);
     s.sound = e.target.checked;
-    saveSettings(s);
+    saveSettings(s, maxN);
     audio.setEnabled(s.sound);
     if (s.sound) audio.click();
   });
@@ -307,8 +417,15 @@ function bindEvents() {
   document.getElementById('btn-toggle-notimer')?.addEventListener('click', () => {
     if (!state) return;
     state.settings.noTimer = !state.settings.noTimer;
-    saveSettings(state.settings);
-    updateHud({ state, totalLevels: levels.length, level: activeLevel, displayIndex: activeLevel ? activeLevel.id - 1 : state.currentIndex });
+    saveSettings(state.settings, maxN);
+    const pendingHooks = countPendingFollowUps(state, levels, showingOutcome ? state.currentIndex : state.currentIndex + 1);
+    updateHud({
+      state,
+      totalLevels: state.totalLevels,
+      level: activeLevel,
+      displayIndex: activeSeqNum - 1,
+      pendingHooks,
+    });
     renderSceneBadges(activeLevel, state.settings.noTimer);
 
     if (activeLevel?.timeLimit && !showingOutcome && !isLocked) {
@@ -326,9 +443,16 @@ function bindEvents() {
   document.getElementById('btn-toggle-sound')?.addEventListener('click', () => {
     if (!state) return;
     state.settings.sound = !state.settings.sound;
-    saveSettings(state.settings);
+    saveSettings(state.settings, maxN);
     audio.setEnabled(state.settings.sound);
-    updateHud({ state, totalLevels: levels.length, level: activeLevel, displayIndex: activeLevel ? activeLevel.id - 1 : state.currentIndex });
+    const pendingHooks = countPendingFollowUps(state, levels, showingOutcome ? state.currentIndex : state.currentIndex + 1);
+    updateHud({
+      state,
+      totalLevels: state.totalLevels,
+      level: activeLevel,
+      displayIndex: activeSeqNum - 1,
+      pendingHooks,
+    });
     if (state.settings.sound) audio.click();
   });
 
@@ -347,7 +471,7 @@ function bindEvents() {
 
   document.getElementById('btn-copy-report')?.addEventListener('click', async () => {
     if (!state || !currentTitleInfo) return;
-    const text = buildTextReport(state, currentTitleInfo, levels.length);
+    const text = buildTextReport(state, currentTitleInfo, state.totalLevels || state.history.length);
     try {
       await navigator.clipboard.writeText(text);
       audio.click();
